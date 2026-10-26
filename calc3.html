@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELVION - Автокалькулятор 2.0 (США + Корея)</title>
+    <style>
+        :root {
+            --dark-bg: #1a1a1a;
+            --accent-blue: #00bcd4;
+            --text-white: #ffffff;
+            --input-bg: #2d2d2d;
+            --border-color: #333;
+            --readonly-blue: rgba(0, 188, 212, 0.15);
+            --readonly-red: rgba(244, 67, 54, 0.15);
+            --green-highlight: #4caf50;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+        }
+
+        .main-container {
+            max-width: 98%; width: 98%; box-sizing: border-box;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .country-section {
+            background: #222222;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .country-title {
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 10px;
+        }
+
+        .calculator-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: nowrap;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .panel-inputs {
+            flex: 0 0 30%;
+            width: 30%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .panel-outputs-container {
+            flex: 0 0 70%;
+            width: 70%;
+            min-width: 0;
+            box-sizing: border-box;
+            background: #282828;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header-stripe {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 188, 212, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 12px 20px;
+        }
+
+        .header-stripe-left {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-stripe-center {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .header-stripe-right {
+            text-align: right;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .header-stripe-right .mgr-phone {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--accent-blue);
+            margin-bottom: 2px;
+        }
+
+        .outputs-two-columns {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .output-col-left, .output-col-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .route-arrows-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(0, 188, 212, 0.05);
+            border: 1px dashed var(--accent-blue);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--accent-blue);
+            line-height: 1.6;
+        }
+
+        .photo-preview-box {
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #1e1e1e;
+            position: relative;
+            overflow: hidden;
+            outline: none;
+            cursor: pointer;
+            padding: 0;
+            text-align: center;
+        }
+
+        .photo-preview-box:focus {
+            box-shadow: 0 0 0 2px var(--accent-blue);
+        }
+
+        .photo-preview-box img {
+            max-width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 6px;
+            border: none;
+            display: block;
+        }
+
+        .car-card-header {
+            text-align: center;
+            margin-top: 10px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+        }
+
+        .car-card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+        }
+
+        .car-card-vin {
+            font-size: 13px;
+            color: #aaa;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .tech-specs-box {
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid #444;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .tech-spec-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tech-spec-label {
+            color: #888;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .tech-spec-value {
+            font-weight: bold;
+            color: #fff;
+            margin-top: 2px;
+        }
+
+        .qr-codes-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .qr-card {
+            flex: 1;
+            background: #1e1e1e;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .qr-card img {
+            width: 100%;
+            max-width: 90px;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #fff;
+            padding: 4px;
+        }
+
+        .qr-card-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-top: 6px;
+        }
+
+        .shipping-disclaimer {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #aaa;
+            line-height: 1.4;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: justify;
+        }
+
+        .input-row-flex {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .input-field-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+            color: #bbb;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 13px;
+            background: var(--input-bg);
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus { border-color: var(--accent-blue); outline: none; }
+
+        .car-select-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .car-box {
+            flex: 1;
+            background: #282828;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .car-box-title {
+            font-size: 12px;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .btn-reset {
+            margin-top: 8px;
+            padding: 6px 10px;
+            background: #3a2222;
+            border: 1px solid #ff5252;
+            color: #ff5252;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-reset:hover { background: #522; }
+
+        .option-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .opt-btn {
+            flex: 1;
+            padding: 6px 8px;
+            background: #2b2b2b;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #ccc;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+        .opt-btn:hover { border-color: var(--accent-blue); color: #fff; }
+        .opt-btn.active {
+            background: rgba(0, 188, 212, 0.2);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .res-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .res-row-data {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .res-label { color: #ccc; }
+        .res-value { font-weight: bold; color: #fff; }
+
+        .green-highlight-box {
+            border: 1px dashed var(--green-highlight);
+            background: rgba(76, 175, 80, 0.08);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .green-highlight-box .res-label { color: #a5d6a7; }
+        .green-highlight-box .res-value { 
+            font-weight: 900; 
+            text-decoration: underline; 
+            color: #66bb6a;
+            font-size: 15px;
+        }
+
+        .total-row {
+            margin-top: 15px;
+            padding: 14px;
+            background: rgba(0, 188, 212, 0.12);
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            text-align: center;
+        }
+        .total-label { display: block; font-size: 11px; margin-bottom: 4px; color: #ccc; text-transform: uppercase; letter-spacing: 1px; }
+        .total-amount { font-size: 24px; font-weight: bold; color: var(--accent-blue); }
+
+        @media (max-width: 1000px) {
+            .calculator-grid { flex-direction: column; }
+            .panel-inputs, .panel-outputs-container { min-width: 100%; width: 100%; flex: 1 0 100%; }
+            .outputs-two-columns { flex-direction: column; }
+            .car-select-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- ================= РАЗДЕЛ: США ================= -->
+    <div class="country-section">
+        <h1 class="country-title">США</h1>
+        <div class="calculator-grid">
+            <!-- ПОЛЕ ВВОДА (30%) -->
+            <div class="panel-inputs">
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>1. Назва авто</label>
+                        <input type="text" id="usa_name" placeholder="Наприклад: Ford Mustang" oninput="calcUSA()">
+                    </div>
+                    <div class="input-field-group">
+                        <label>1.1 VIN</label>
+                        <input type="text" id="usa_vin" placeholder="Номер кузова" oninput="calcUSA()">
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>2. Ставка на торги ($)</label>
+                        <input type="number" id="usa_bid" value="0" oninput="calcUSA()">
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>3. Аукціон</label>
+                        <select id="usa_auction" onchange="onAuctionChangeUSA()">
+                            <option value="Copart">Copart</option>
+                            <option value="IAAI">IAAI</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>4. Локація (Штат / Місто)</label>
+                        <input type="text" id="usa_location" list="usa_locations_list" placeholder="Оберіть локацію..." onchange="calcUSA()" oninput="calcUSA()">
+                        <datalist id="usa_locations_list"></datalist>
+                    </div>
+                </div>
+
+                <!-- 1) Порт назначения -->
+                <div style="margin-bottom: 12px;">
+                    <label>Порт призначення:</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn btn-usa-port active" onclick="setUsaPort('Gdansk', this)">Гданськ</button>
+                        <button type="button" class="opt-btn btn-usa-port" onclick="setUsaPort('Constanta', this)">Констанція</button>
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>5. Тип кузова</label>
+                        <select id="usa_body_type" onchange="calcUSA()">
+                            <option value="sedan">Седан</option>
+                            <option value="crossover">Кросовер</option>
+                            <option value="suv">Позашляховик/пікап/мінівен</option>
+                            <option value="moto">Мотоцикл</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>6. Тип топлива</label>
+                        <select id="usa_fuel_type" onchange="onFuelChangeUSA()">
+                            <option value="gasoline">Бензин</option>
+                            <option value="hybrid">Гібрид</option>
+                            <option value="diesel">Дизель</option>
+                            <option value="electric">Електро</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>7. Рік виробництва</label>
+                        <input type="number" id="usa_year" value="2020" oninput="calcUSA()">
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label id="usa_engine_label">8. Об'єм двигуна (см³)</label>
+                        <input type="number" id="usa_engine_val" value="2000" oninput="calcUSA()">
+                    </div>
+                </div>
+
+                <!-- 2) Привод -->
+                <div style="margin-bottom: 12px;">
+                    <label>Привід:</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn btn-usa-drivetrain active" onclick="setUsaDrivetrain('Повний привід', this)">Повний привід</button>
+                        <button type="button" class="opt-btn btn-usa-drivetrain" onclick="setUsaDrivetrain('Передній привід', this)">Передній привід</button>
+                        <button type="button" class="opt-btn btn-usa-drivetrain" onclick="setUsaDrivetrain('Задній привід', this)">Задній привід</button>
+                    </div>
+                </div>
+
+                <!-- 3) Пробег и единицы -->
+                <div class="input-row-flex">
+                    <div class="input-field-group" style="flex: 1.2;">
+                        <label>Пробіг авто</label>
+                        <input type="number" id="usa_mileage_val" value="50000" oninput="calcUSA()">
+                    </div>
+                    <div class="input-field-group" style="flex: 1;">
+                        <label>Одиниці</label>
+                        <div class="option-buttons">
+                            <button type="button" class="opt-btn btn-usa-unit active" onclick="setUsaUnit('милі', this)">милі</button>
+                            <button type="button" class="opt-btn btn-usa-unit" onclick="setUsaUnit('км', this)">км</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5) Персональный менеджер -->
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>Ваш персональний менеджер</label>
+                        <input type="text" id="usa_manager_name" placeholder="Ім'я менеджера" oninput="calcUSA()">
+                    </div>
+                </div>
+
+                <!-- 6) Номер телефона -->
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>Номер телефона</label>
+                        <input type="text" id="usa_manager_phone" placeholder="+380..." oninput="calcUSA()">
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group" style="flex: 1.5;">
+                        <label>9. Доп. затраты (Название)</label>
+                        <input type="text" id="usa_extra_title" placeholder="наприклад: Підготовка документів" oninput="calcUSA()">
+                    </div>
+                    <div class="input-field-group" style="flex: 1;">
+                        <label>Сума ($)</label>
+                        <input type="number" id="usa_extra_val" value="0" oninput="calcUSA()">
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <label>Знижка на послуги компанії:</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn active" onclick="setDiscountUSA(0, this)">без знижки</button>
+                        <button type="button" class="opt-btn" onclick="setDiscountUSA(100, this)">знижка 100</button>
+                        <button type="button" class="opt-btn" onclick="setDiscountUSA(200, this)">знижка 200</button>
+                        <button type="button" class="opt-btn" onclick="setDiscountUSA(300, this)">знижка 300</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗОНА ВЫВОДА (70%) -->
+            <div class="panel-outputs-container">
+                <!-- Заглавная полоса -->
+                <div class="header-stripe">
+                    <div class="header-stripe-left">Elvion Auto</div>
+                    <div class="header-stripe-center">Прорахунок вартості авто</div>
+                    <div class="header-stripe-right">
+                        <div class="mgr-phone" id="out_usa_mgr_phone">+380XXXXXXXXX</div>
+                        <div id="out_usa_mgr_name">Ваш персональний менеджер ...</div>
+                    </div>
+                </div>
+
+                <!-- Две вертикальные колонки -->
+                <div class="outputs-two-columns">
+                    <!-- ЛЕВАЯ КОЛОНКА (Первый платеж + стрелки) -->
+                    <div class="output-col-left">
+                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Перший платіж:</span> <span id="out_usa_p1">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Вартість авто:</span> <span id="out_usa_car_val">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Аукціонний збір:</span> <span id="out_usa_auc">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Доставка по США:</span> <span id="out_usa_ship">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_usa_ocean">США - Гданськ:</span> <span id="out_usa_gdansk">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_usa_ukraine">Гданськ - Рівне:</span> <span id="out_usa_rivne">950 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Брокер/Експедитор:</span> <span id="out_usa_broker">700 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Страхування:</span> <span id="out_usa_ins">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Комісія за SWIFT переказ:</span> <span id="out_usa_swift">0 $</span></div></div>
+                        <div class="res-item" id="row_out_usa_extra" style="display: none;"><div class="res-row-data"><span class="res-label" id="out_usa_extra_title">Доп. затраты:</span> <span class="res-value" id="out_usa_extra_val">0 $</span></div></div>
+
+                        <!-- Стрелочки маршрута -->
+                        <div class="route-arrows-box" id="usa_route_text">
+                            Аукціон США ➔ Порт ➔ Океан ➔ Гданськ ➔ Україна
+                        </div>
+
+                        <!-- QR-коды -->
+                        <div class="qr-codes-container">
+                            <div class="qr-card">
+                                <img src="viber.png" alt="Viber QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Viber'">
+                                <span class="qr-card-label">Viber</span>
+                            </div>
+                            <div class="qr-card">
+                                <img src="telegram.png" alt="Telegram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Telegram'">
+                                <span class="qr-card-label">Telegram</span>
+                            </div>
+                            <div class="qr-card">
+                                <img src="instagram.png" alt="Instagram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Instagram'">
+                                <span class="qr-card-label">Instagram</span>
+                            </div>
+                        </div>
+
+                        <!-- Текст о доставке -->
+                        <div class="shipping-disclaimer">
+                            Доставка по Україні оплачується окремо. Вартість залежить від міста доставки та буде розраховано в день прибуття автомобіля на митну територію України згідно з тарифом перевізника
+                        </div>
+                    </div>
+
+                    <!-- ПРАВАЯ КОЛОНКА (Второй платеж + фото + карточка авто + ТТХ) -->
+                    <div class="output-col-right">
+                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Другий платіж:</span> <span id="out_usa_p2">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Митні платежі:</span> <span id="out_usa_customs">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Послуги компанії:</span> <span id="out_usa_services">500 $</span></div></div>
+
+                        <div class="total-row" style="margin-top: 10px; margin-bottom: 10px;"><span class="total-label">Вартість авто з розмитненням:</span><span class="total-amount" id="total_usa">$ 0</span></div>
+
+                        <!-- Карточка названия и VIN -->
+                        <div class="car-card-header">
+                            <div class="car-card-title" id="res_usa_title">ELVION AUTO</div>
+                            <div class="car-card-vin" id="res_usa_vin_title">VIN: XXXXXXXXXXXXXXXXX</div>
+                        </div>
+
+                        <!-- Блок с фото (вставка Ctrl+V) -->
+                        <div class="photo-preview-box" id="usa_photo_container" tabindex="0" title="Клацніть сюди та натисніть Ctrl+V щоб вставити фото з буфера">
+                            <div id="usa_photo_placeholder" style="color: #888; font-size: 12px; padding: 10px;">
+                                📷 Натисніть сюди та вставте фото з буфера (Ctrl+V)
+                            </div>
+                            <img id="usa_photo_img" src="" alt="Фото авто" style="display: none;">
+                        </div>
+
+                        <!-- Технические характеристики -->
+                        <div class="tech-specs-box">
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Двигун</span>
+                                <span class="tech-spec-value" id="out_usa_spec_engine">2.0 л</span>
+                            </div>
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Привід</span>
+                                <span class="tech-spec-value" id="out_usa_spec_drivetrain">Повний привід</span>
+                            </div>
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Пробіг</span>
+                                <span class="tech-spec-value" id="out_usa_spec_mileage">50 000 милі</span>
+                            </div>
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Тип пального</span>
+                                <span class="tech-spec-value" id="out_usa_spec_fuel">Бензин</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= РАЗДЕЛ: КОРЕЯ ================= -->
+    <div class="country-section">
+        <h1 class="country-title">Корея</h1>
+        <div class="calculator-grid">
+            <div class="panel-inputs">
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>1. Рік випуску авто</label>
+                        <input type="number" id="kor_year" value="2020" oninput="calcKorea()">
+                    </div>
+                    <div class="input-field-group">
+                        <label>1.1 VIN код</label>
+                        <input type="text" id="kor_vin" placeholder="Номер кузова" oninput="calcKorea()">
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>1.2 Тип пального</label>
+                        <select id="kor_fuel" onchange="calcKorea()">
+                            <option value="gasoline">Бензин</option>
+                            <option value="hybrid">Гібрид</option>
+                            <option value="lpg">Газ</option>
+                            <option value="diesel">Дизель</option>
+                        </select>
+                    </div>
+                    <div class="input-field-group">
+                        <label>2. Тип кузова</label>
+                        <select id="kor_body" onchange="calcKorea()">
+                            <option value="sedan">Седан</option>
+                            <option value="crossover">Кросовер</option>
+                            <option value="minivan">Мінівен</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>2.2 Об'єм двигуна (см³)</label>
+                        <input type="number" id="kor_engine" value="2000" oninput="calcKorea()">
+                    </div>
+                    <div class="input-field-group">
+                        <label>Пробіг (км)</label>
+                        <input type="number" id="kor_mileage" value="80000" oninput="calcKorea()">
+                    </div>
+                </div>
+
+                <!-- Порт назначения Корея -->
+                <div style="margin-bottom: 12px;">
+                    <label>Порт призначення:</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn btn-kor-port active" onclick="setKorPort('Gdansk', this)">Гданськ</button>
+                        <button type="button" class="opt-btn btn-kor-port" onclick="setKorPort('Constanta', this)">Констанція</button>
+                    </div>
+                </div>
+
+                <!-- Привод Корея -->
+                <div style="margin-bottom: 12px;">
+                    <label>Привід:</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn btn-kor-drivetrain active" onclick="setKorDrivetrain('Повний привід', this)">Повний привід</button>
+                        <button type="button" class="opt-btn btn-kor-drivetrain" onclick="setKorDrivetrain('Передній привід', this)">Передній привід</button>
+                        <button type="button" class="opt-btn btn-kor-drivetrain" onclick="setKorDrivetrain('Задній привід', this)">Задній привід</button>
+                    </div>
+                </div>
+
+                <div class="car-select-container">
+                    <div class="car-box">
+                        <div class="car-box-title">Корейські бренди</div>
+                        <div style="margin-bottom: 8px;">
+                            <label>Марка авто</label>
+                            <select id="kor_brand" onchange="onKorBrandChange()">
+                                <option value="">-- Оберіть марку --</option>
+                                <option value="Hyundai">Hyundai</option>
+                                <option value="KIA">KIA</option>
+                                <option value="Samsung">Samsung</option>
+                                <option value="Chevrolet">Chevrolet</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Модель авто</label>
+                            <select id="kor_model" onchange="onKorModelChange()">
+                                <option value="">-- Спочатку оберіть марку --</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn-reset" onclick="resetKorBrand()">Скинути вибір</button>
+                    </div>
+
+                    <div class="car-box">
+                        <div class="car-box-title">Інша марка</div>
+                        <label>Назва авто (ручний ввід)</label>
+                        <input type="text" id="kor_manual_name" placeholder="наприклад: BMW X5" oninput="onKorManualInput()">
+                    </div>
+                </div>
+
+                <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>5. Вартість у вонах (₩)</label>
+                        <input type="number" id="kor_won_val" value="0" oninput="calcKorea()">
+                    </div>
+                    <div class="input-field-group">
+                        <label>Курс Вона до Долара</label>
+                        <input type="number" id="kor_rate" value="1350" oninput="calcKorea()">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <label>6. Доставка по Кореї ($):</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn btn-kor-ship active" onclick="setKorShip(200, this)">200</button>
+                        <button type="button" class="opt-btn btn-kor-ship" onclick="setKorShip(300, this)">300</button>
+                        <button type="button" class="opt-btn btn-kor-ship" onclick="setKorShip(400, this)">400</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <label>7. Огляд авто ($):</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn btn-kor-inspect active" onclick="setKorInspect(200, this)">200</button>
+                        <button type="button" class="opt-btn btn-kor-inspect" onclick="setKorInspect(300, this)">300</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label>8. Знижка на послуги компанії:</label>
+                    <div class="option-buttons">
+                        <button type="button" class="opt-btn btn-kor-disc active" onclick="setKorDiscount(0, this)">без знижки</button>
+                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(100, this)">100</button>
+                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(200, this)">200</button>
+                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(300, this)">300</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ СТОРОНА: ВЫВОД КОРЕЯ -->
+            <div class="panel-outputs-container" style="flex: 0 0 70%; width: 70%;">
+                <div class="header-stripe">
+                    <div class="header-stripe-left">Elvion Auto</div>
+                    <div class="header-stripe-center">Прорахунок вартості авто</div>
+                    <div class="header-stripe-right">
+                        <div class="mgr-phone" id="out_kor_mgr_phone">+380XXXXXXXXX</div>
+                        <div id="out_kor_mgr_name">Ваш персональний менеджер ...</div>
+                    </div>
+                </div>
+
+                <div class="outputs-two-columns">
+                    <div class="output-col-left">
+                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Перший платіж:</span> <span id="out_kor_p1">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Вартість авто у доларах:</span> <span id="out_kor_car_val">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Комісія продавця:</span> <span id="out_kor_comm">300 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Підготовка експортних документів:</span> <span id="out_kor_docs">250 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Доставка по Кореї:</span> <span id="out_kor_ship">200 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_kor_ocean">Корея - Гданськ:</span> <span id="out_kor_gdansk">2400 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_kor_ukraine">Гданськ - Рівне:</span> <span id="out_kor_rivne">950 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Брокер/Експедитор:</span> <span id="out_kor_broker">700 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Страхування:</span> <span id="out_kor_ins">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Комісія за SWIFT переказ:</span> <span id="out_kor_swift">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Огляд авто:</span> <span id="out_kor_inspect">200 $</span></div></div>
+
+                        <div class="route-arrows-box" id="kor_route_text">
+                            Корея ➔ Порт ➔ Океан ➔ Гданськ ➔ Україна
+                        </div>
+
+                        <!-- QR-коды -->
+                        <div class="qr-codes-container">
+                            <div class="qr-card">
+                                <img src="viber.png" alt="Viber QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Viber'">
+                                <span class="qr-card-label">Viber</span>
+                            </div>
+                            <div class="qr-card">
+                                <img src="telegram.png" alt="Telegram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Telegram'">
+                                <span class="qr-card-label">Telegram</span>
+                            </div>
+                            <div class="qr-card">
+                                <img src="instagram.png" alt="Instagram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Instagram'">
+                                <span class="qr-card-label">Instagram</span>
+                            </div>
+                        </div>
+
+                        <!-- Текст о доставке -->
+                        <div class="shipping-disclaimer">
+                            Доставка по Україні оплачується окремо. Вартість залежить від міста доставки та буде розраховано в день прибуття автомобіля на митну територію України згідно з тарифом перевізника
+                        </div>
+                    </div>
+
+                    <div class="output-col-right">
+                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Другий платіж:</span> <span id="out_kor_p2">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Митні платежі:</span> <span id="out_kor_customs">0 $</span></div></div>
+                        <div class="res-item"><div class="res-row-data"><span class="res-label">Послуги компанії:</span> <span id="out_kor_services">500 $</span></div></div>
+
+                        <div class="total-row" style="margin-top: 10px; margin-bottom: 10px;"><span class="total-label">Вартість авто з розмитненням:</span><span class="total-amount" id="total_kor">$ 0</span></div>
+
+                        <div class="car-card-header">
+                            <div class="car-card-title" id="res_kor_title">ELVION AUTO</div>
+                            <div class="car-card-vin" id="res_kor_vin_title">VIN: XXXXXXXXXXXXXXXXX</div>
+                        </div>
+
+                        <!-- Блок с фото для Кореи (Ctrl+V) -->
+                        <div class="photo-preview-box" id="kor_photo_container" tabindex="0" title="Клацніть сюди та натисніть Ctrl+V щоб вставити фото з буфера">
+                            <div id="kor_photo_placeholder" style="color: #888; font-size: 12px; padding: 10px;">
+                                📷 Натисніть сюди та вставте фото з буфера (Ctrl+V)
+                            </div>
+                            <img id="kor_photo_img" src="" alt="Фото авто" style="display: none;">
+                        </div>
+
+                        <!-- Технические характеристики Корея -->
+                        <div class="tech-specs-box">
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Двигун</span>
+                                <span class="tech-spec-value" id="out_kor_spec_engine">2.0 л</span>
+                            </div>
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Привід</span>
+                                <span class="tech-spec-value" id="out_kor_spec_drivetrain">Повний привід</span>
+                            </div>
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Пробіг</span>
+                                <span class="tech-spec-value" id="out_kor_spec_mileage">80 000 км</span>
+                            </div>
+                            <div class="tech-spec-item">
+                                <span class="tech-spec-label">Тип пального</span>
+                                <span class="tech-spec-value" id="out_kor_spec_fuel">Бензин</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ================= ПОЛНАЯ БАЗА ПРОХОДНЫХ СТАВОК КОРЕИ =================
+    const koreaPassRates = {
+        "Hyundai": {
+            "AVANTE": {
+                "gasoline": { 2010: 3200, 2011: 3500, 2012: 3800, 2013: 4000, 2014: 4500, 2015: 5000, 2016: 5500, 2017: 6000, 2018: 6500, 2019: 7500, 2020: 8300, 2021: 10000, 2022: 12000, 2023: 12500, 2024: 14000 },
+                "diesel": { 2010: 3200, 2011: 3500, 2012: 3800, 2013: 4000, 2014: 4500, 2015: 5000, 2016: 5500, 2017: 6000, 2018: 6500, 2019: 7500, 2020: 8300, 2021: 10000, 2022: 12000, 2023: 12500, 2024: 14000 }
+            },
+            "I30": {
+                "gasoline": { 2010: 3200, 2011: 3500, 2012: 3800, 2013: 4000, 2014: 4500, 2015: 5000, 2016: 5500, 2017: 6000, 2018: 6500, 2019: 7500, 2020: 8300, 2021: 10000, 2022: 12000, 2023: 12500, 2024: 14000 },
+                "diesel": { 2010: 3200, 2011: 3500, 2012: 3800, 2013: 4000, 2014: 4500, 2015: 5000, 2016: 5500, 2017: 6000, 2018: 6500, 2019: 7500, 2020: 8300, 2021: 10000, 2022: 12000, 2023: 12500, 2024: 14000 }
+            },
+            "STAREX": {
+                "gasoline": { 2010: 3200, 2011: 3400, 2012: 3600, 2013: 3800, 2014: 4000, 2015: 4500, 2016: 5000, 2017: 6000, 2018: 6700, 2019: 8000, 2020: 10000, 2021: 11500, 2022: 14500, 2023: 17000, 2024: 17500 },
+                "diesel": { 2010: 3200, 2011: 3400, 2012: 3600, 2013: 3800, 2014: 4000, 2015: 4500, 2016: 5000, 2017: 6000, 2018: 6700, 2019: 8000, 2020: 10000, 2021: 11500, 2022: 14500, 2023: 17000, 2024: 17500 }
+            },
+            "GRANDEUR": {
+                "gasoline": { 2010: 3300, 2011: 3500, 2012: 3600, 2013: 3800, 2014: 4000, 2015: 4500, 2016: 5000, 2017: 5500, 2018: 6200, 2019: 8000, 2020: 9600, 2021: 13200, 2022: 15800, 2023: 18000, 2024: 21000 },
+                "diesel": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4000, 2014: 4500, 2015: 4800, 2016: 5300, 2017: 5800, 2018: 6800, 2019: 8700, 2020: 10000, 2021: 13500, 2022: 18000, 2023: 19500, 2024: 22000 }
+            },
+            "I40": {
+                "gasoline": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4000, 2014: 4200, 2015: 4600, 2016: 5400, 2017: 6100, 2018: 6500, 2019: 7500, 2020: 8500, 2021: 10000, 2022: 12000, 2023: 14000, 2024: 16500 },
+                "diesel": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4100, 2014: 4600, 2015: 5000, 2016: 5500, 2017: 6400, 2018: 7000, 2019: 8000, 2020: 9000, 2021: 10500, 2022: 13000, 2023: 15000, 2024: 17000 }
+            },
+            "SONATA": {
+                "gasoline": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4000, 2014: 4200, 2015: 4600, 2016: 5400, 2017: 6100, 2018: 6500, 2019: 7500, 2020: 8500, 2021: 10000, 2022: 12000, 2023: 14000, 2024: 16500 },
+                "diesel": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4100, 2014: 4600, 2015: 5000, 2016: 5500, 2017: 6400, 2018: 7000, 2019: 8000, 2020: 9000, 2021: 10500, 2022: 13000, 2023: 15000, 2024: 17000 }
+            },
+            "TUCSON": {
+                "gasoline": { 2010: 3400, 2011: 3600, 2012: 4800, 2013: 5500, 2014: 6000, 2015: 6500, 2016: 7500, 2017: 8900, 2018: 10000, 2019: 10500, 2020: 11500, 2021: 13000, 2022: 16000, 2023: 17500, 2024: 20500 },
+                "diesel": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4800, 2014: 5500, 2015: 6000, 2016: 7000, 2017: 8500, 2018: 9600, 2019: 10000, 2020: 11000, 2021: 12500, 2022: 16000, 2023: 17000, 2024: 20000 }
+            },
+            "KONA": {
+                "gasoline": { 2018: 8000, 2019: 9000, 2020: 10500, 2021: 12500, 2022: 14500, 2023: 16500, 2024: 17500 },
+                "diesel": { 2018: 8000, 2019: 9000, 2020: 10500, 2021: 12500, 2022: 14500, 2023: 16500, 2024: 17500 }
+            },
+            "SANTA FE": {
+                "gasoline": { 2010: 3500, 2011: 3800, 2012: 5000, 2013: 6000, 2014: 7000, 2015: 7500, 2016: 8500, 2017: 10500, 2018: 11700, 2019: 12500, 2020: 14000, 2021: 16000, 2022: 18500, 2023: 20500, 2024: 23000 },
+                "diesel": { 2010: 3500, 2011: 3800, 2012: 5000, 2013: 6000, 2014: 6500, 2015: 7500, 2016: 8500, 2017: 10000, 2018: 10500, 2019: 12000, 2020: 13500, 2021: 16000, 2022: 18000, 2023: 20500, 2024: 23000 }
+            }
+        },
+        "KIA": {
+            "CARENS": {
+                "gasoline": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4200, 2014: 4600, 2015: 5000, 2016: 7000, 2017: 8000, 2018: 9000, 2019: 11000 },
+                "diesel": { 2010: 3400, 2011: 3600, 2012: 3800, 2013: 4200, 2014: 4600, 2015: 5000, 2016: 7000, 2017: 8000, 2018: 9000, 2019: 11000 }
+            },
+            "CARNIVAL": {
+                "gasoline": { 2010: 3500, 2011: 3700, 2012: 4000, 2013: 4500, 2014: 5000, 2015: 6500, 2016: 7500, 2017: 8000, 2018: 9000, 2019: 10500, 2020: 12000, 2021: 14500, 2022: 17500, 2023: 20000, 2024: 25000 },
+                "diesel": { 2010: 3200, 2011: 3400, 2012: 3600, 2013: 3800, 2014: 5000, 2015: 6000, 2016: 6833, 2017: 7000, 2018: 8000, 2019: 9500, 2020: 11000, 2021: 13500, 2022: 16500, 2023: 19000, 2024: 23000 }
+            },
+            "K3": {
+                "gasoline": { 2014: 3800, 2015: 4000, 2016: 5000, 2017: 5700, 2018: 6800, 2019: 7000, 2020: 7800, 2021: 8500, 2022: 9500, 2023: 11500, 2024: 12500 },
+                "diesel": { 2014: 3800, 2015: 4000, 2016: 5000, 2017: 5700, 2018: 6500, 2019: 7000, 2020: 7800, 2021: 8500, 2022: 9500, 2023: 11500, 2024: 12500 }
+            },
+            "K5": {
+                "gasoline": { 2010: 3300, 2011: 3500, 2012: 3700, 2013: 4000, 2014: 4300, 2015: 4500, 2016: 5100, 2017: 5800, 2018: 6600, 2019: 7200, 2020: 8000, 2021: 9500, 2022: 12000, 2023: 13500, 2024: 15000 },
+                "diesel": { 2010: 3300, 2011: 3500, 2012: 3700, 2013: 4000, 2014: 4300, 2015: 4500, 2016: 5100, 2017: 5800, 2018: 6600, 2019: 7200, 2020: 8000, 2021: 9500, 2022: 12000, 2023: 13500, 2024: 15000 }
+            },
+            "K7": {
+                "gasoline": { 2010: 3300, 2011: 3500, 2012: 3800, 2013: 4200, 2014: 4600, 2015: 5000, 2016: 5500, 2017: 6500, 2018: 8500, 2019: 9500, 2020: 11500, 2021: 12500, 2022: 15000 },
+                "diesel": { 2016: 6000, 2017: 7000, 2018: 8500, 2019: 10000, 2020: 13000, 2021: 14000 }
+            },
+            "K9": {
+                "gasoline": { 2014: 6000, 2015: 7000, 2016: 7500, 2017: 8500, 2018: 10000, 2019: 11500, 2020: 13000, 2021: 15000, 2022: 18000, 2023: 22000, 2024: 28500 },
+                "diesel": { 2014: 6000, 2015: 7000, 2016: 7500, 2017: 8500, 2018: 10200, 2019: 11500, 2020: 13000, 2021: 15000, 2022: 18000, 2023: 22000, 2024: 28500 }
+            },
+            "MOHAVE": {
+                "gasoline": { 2010: 4500, 2011: 4600, 2012: 6000, 2013: 6600, 2014: 7500, 2015: 8500, 2016: 9500, 2017: 10500, 2018: 12000, 2019: 15000, 2020: 18500, 2021: 20500, 2022: 25000, 2023: 29000, 2024: 30000 },
+                "diesel": { 2010: 4500, 2011: 4600, 2012: 6000, 2013: 6600, 2014: 7500, 2015: 8500, 2016: 9500, 2017: 10500, 2018: 12300, 2019: 15000, 2020: 18000, 2021: 20500, 2022: 25000, 2023: 29000, 2024: 30000 }
+            },
+            "MORNING": {
+                "gasoline": { 2010: 2500, 2011: 2800, 2012: 3000, 2013: 3100, 2014: 3300, 2015: 3800, 2016: 4400, 2017: 4800, 2018: 5100, 2019: 5500, 2020: 6500, 2021: 7000, 2022: 7700, 2023: 9000, 2024: 11000 },
+                "diesel": { 2010: 2500, 2011: 2800, 2012: 3000, 2013: 3100, 2014: 3300, 2015: 3800, 2016: 4400, 2017: 4800, 2018: 5100, 2019: 5500, 2020: 6500, 2021: 7000, 2022: 8000, 2023: 9000, 2024: 11000 }
+            },
+            "NIRO": {
+                "gasoline": { 2017: 7500, 2018: 8500, 2019: 11200, 2020: 13000, 2021: 15000, 2022: 17000, 2023: 19500, 2024: 20000 }
+            },
+            "SORENTO": {
+                "gasoline": { 2010: 3200, 2011: 4200, 2012: 5000, 2013: 6000, 2014: 6500, 2015: 7000, 2016: 8000, 2017: 9500, 2018: 10500, 2019: 11500, 2020: 13500, 2021: 15500, 2022: 18000, 2023: 20000, 2024: 23000 },
+                "diesel": { 2011: 4200, 2012: 5000, 2013: 6000, 2014: 6500, 2015: 7000, 2016: 8000, 2017: 9500, 2018: 10500, 2019: 11500, 2020: 13500, 2021: 15500, 2022: 18000, 2023: 20000, 2024: 23000 }
+            },
+            "SOUL": {
+                "gasoline": { 2010: 3500, 2011: 3600, 2012: 4000, 2013: 4400, 2014: 4900, 2015: 6500, 2016: 7500, 2017: 8500, 2018: 9000, 2019: 10000, 2020: 11300, 2021: 13300, 2022: 16500 },
+                "diesel": { 2010: 3500, 2011: 3600, 2012: 4000, 2013: 4400, 2014: 4900, 2015: 6500, 2016: 7500, 2017: 8500, 2018: 9000, 2019: 10000, 2020: 11300, 2021: 13300, 2022: 16500 }
+            },
+            "SPORTAGE": {
+                "gasoline": { 2012: 4000, 2013: 4300, 2014: 5000, 2015: 6000, 2016: 6500, 2017: 7000, 2018: 8000, 2019: 8800, 2020: 9500, 2021: 10500, 2022: 11500, 2023: 14200, 2024: 16000 },
+                "diesel": { 2010: 3400, 2011: 4000, 2012: 4300, 2013: 5000, 2014: 6000, 2015: 6500, 2016: 7000, 2017: 8000, 2018: 8800, 2019: 9500, 2020: 10500, 2021: 11500, 2022: 14200, 2023: 16000, 2024: 17500 }
+            },
+            "STONIC": {
+                "gasoline": { 2019: 7500, 2020: 9000, 2021: 10000, 2022: 12500 },
+                "diesel": { 2019: 7500, 2020: 9000, 2021: 10000, 2022: 12500 }
+            }
+        },
+        "Samsung": {
+            "SM5": {
+                "gasoline": { 2010: 2800, 2011: 3000, 2012: 3400, 2013: 3600, 2014: 3800, 2015: 4000, 2016: 4400, 2017: 4900, 2018: 5600, 2019: 6000, 2020: 8500 },
+                "diesel": { 2010: 2800, 2011: 3000, 2012: 3400, 2013: 3600, 2014: 3800, 2015: 4000, 2016: 4400, 2017: 4900, 2018: 5600, 2019: 6000, 2020: 8500 }
+            },
+            "SM6": {
+                "gasoline": { 2016: 4600, 2017: 5500, 2018: 6000, 2019: 6500, 2020: 7500, 2021: 8500, 2022: 10400, 2023: 12500, 2024: 14500 },
+                "diesel": { 2016: 4600, 2017: 5500, 2018: 6000, 2019: 6500, 2020: 7500, 2021: 8500, 2022: 10400, 2023: 12500, 2024: 14500 }
+            },
+            "QM6": {
+                "gasoline": { 2017: 7500, 2018: 8000, 2019: 8500, 2020: 9000, 2021: 9800, 2022: 11500, 2023: 14000, 2024: 15000 },
+                "diesel": { 2017: 7500, 2018: 8000, 2019: 8500, 2020: 9000, 2021: 9600, 2022: 11500, 2023: 14000, 2024: 15000 }
+            }
+        },
+        "Chevrolet": {
+            "CRUZE": {
+                "gasoline": { 2010: 2300, 2011: 2800, 2012: 3200, 2013: 3600, 2014: 3800, 2015: 4000, 2016: 4600, 2017: 5000, 2018: 6000 },
+                "diesel": { 2010: 2300, 2011: 2800, 2012: 3200, 2013: 3600, 2014: 3800, 2015: 4000, 2016: 4600, 2017: 5000, 2018: 6000 }
+            },
+            "MALIBU": {
+                "gasoline": { 2012: 3100, 2013: 3500, 2014: 3800, 2015: 4200, 2016: 4800, 2017: 5500, 2018: 7000, 2019: 8500, 2020: 10500, 2021: 13500, 2022: 15500, 2023: 17000, 2024: 18000 },
+                "diesel": { 2012: 3100, 2013: 3500, 2014: 3800, 2015: 4200, 2016: 4800, 2017: 5500, 2018: 7000, 2019: 8500, 2020: 10500, 2021: 13500, 2022: 15500, 2023: 17000, 2024: 18000 }
+            },
+            "ORLANDO": {
+                "gasoline": { 2012: 3100, 2013: 3400, 2014: 3700, 2015: 4000, 2016: 4800, 2017: 6000, 2018: 7600, 2019: 9000, 2020: 11000 },
+                "diesel": { 2012: 3100, 2013: 3400, 2014: 3700, 2015: 4000, 2016: 4800, 2017: 6000, 2018: 7500, 2019: 8500, 2020: 10000 }
+            },
+            "SPARK": {
+                "gasoline": { 2012: 2700, 2013: 2900, 2014: 3300, 2015: 3600, 2016: 3800, 2017: 4500, 2018: 4700, 2019: 5000, 2020: 5400, 2021: 5800, 2022: 6300, 2023: 7000, 2024: 9000 }
+            }
+        }
+    };
+
+    // ================= СКРИПТ США =================
+    const logisticsUSA = {
+        "Copart": {
+            "GA, AUSTELL": { land: 350, ocean: 1695 }, "TX, Abilene": { land: 460, ocean: 1820 }, "CA, Adelanto": { land: 350, ocean: 2220 },
+            "NY, Albany": { land: 375, ocean: 1695 }, "NM, Albuquerque": { land: 675, ocean: 1820 }, "PA, Altoona": { land: 500, ocean: 1695 },
+            "TX, Amarillo": { land: 525, ocean: 1820 }, "TX, Andrews": { land: 525, ocean: 1820 }, "CA, Antelope": { land: 500, ocean: 2220 },
+            "WI, Appleton": { land: 825, ocean: 1695 }, "GA, Atlanta East": { land: 400, ocean: 1695 }, "GA, Atlanta North": { land: 425, ocean: 1695 },
+            "GA, Atlanta South": { land: 450, ocean: 1695 }, "GA, Atlanta West": { land: 400, ocean: 1695 }, "GA, Augusta": { land: 350, ocean: 1695 },
+            "TX, Austin": { land: 350, ocean: 1820 }, "MO, BRIDGETON": { land: 650, ocean: 1695 }, "NY, BROOKHAVEN": { land: 350, ocean: 1695 },
+            "GA, BYRON": { land: 375, ocean: 1695 }, "CA, Bakersfield": { land: 325, ocean: 2220 }, "MD, Baltimore": { land: 400, ocean: 1695 },
+            "MD, Baltimore East": { land: 400, ocean: 1695 }, "LA, Baton Rouge": { land: 450, ocean: 1820 }, "MT, Billings": { land: 1600, ocean: 1695 },
+            "AL, Birmingham": { land: 500, ocean: 1695 }, "ID, Boise": { land: 850, ocean: 2220 }, "NY, Buffalo": { land: 550, ocean: 1695 },
+            "IA, CEDAR RAPIDS": { land: 800, ocean: 1695 }, "NY, CENTRAL SQUARE": { land: 450, ocean: 1695 }, "VA, CHATHAM": { land: 460, ocean: 1695 },
+            "AR, CONWAY": { land: 525, ocean: 1820 }, "MN, CRASHEDTOYS MINN": { land: 800, ocean: 1695 }, "NH, Candia": { land: 475, ocean: 1695 },
+            "GA, Cartersville": { land: 425, ocean: 1695 }, "WY, Casper": { land: 1050, ocean: 2220 }, "PA, Chambersburg": { land: 400, ocean: 1695 },
+            "WV, Charleston": { land: 600, ocean: 1695 }, "IL, Chicago North": { land: 650, ocean: 1695 }, "IL, Chicago South": { land: 675, ocean: 1695 },
+            "NC, China Grove": { land: 400, ocean: 1695 }, "IN, Cicero": { land: 700, ocean: 1695 }, "OH, Cleveland East": { land: 550, ocean: 1695 },
+            "OH, Cleveland West": { land: 550, ocean: 1695 }, "CO, Colorado Springs": { land: 700, ocean: 1820 }, "CA, Colton": { land: 275, ocean: 2220 },
+            "SC, Columbia": { land: 300, ocean: 1695 }, "OH, Columbus": { land: 550, ocean: 1695 }, "NC, Concord": { land: 400, ocean: 1695 },
+            "TX, Corpus Christi": { land: 350, ocean: 1820 }, "TX, Crashedtoys Dallas": { land: 350, ocean: 1820 }, "PA, DURYEA": { land: 375, ocean: 1695 },
+            "TX, Dallas": { land: 350, ocean: 1820 }, "TX, Dallas South": { land: 350, ocean: 1820 }, "IA, Davenport": { land: 750, ocean: 1695 },
+            "OH, Dayton": { land: 550, ocean: 1695 }, "IA, De Soto": { land: 750, ocean: 1695 }, "CO, Denver": { land: 700, ocean: 1820 },
+            "CO, Denver Central": { land: 700, ocean: 1820 }, "CO, Denver South": { land: 700, ocean: 1820 }, "IA, Des Moines": { land: 750, ocean: 1695 },
+            "MI, Detroit": { land: 650, ocean: 1695 }, "AL, Dothan": { land: 450, ocean: 1695 }, "IN, Dyer": { land: 700, ocean: 1695 },
+            "PA, EBENSBURG": { land: 500, ocean: 1695 }, "TX, El Paso": { land: 560, ocean: 1820 }, "GA, ELLENWOOD": { land: 450, ocean: 1695 },
+            "PA, ELLWOOD CITY": { land: 500, ocean: 1695 }, "KY, Earlington": { land: 725, ocean: 1695 }, "OR, Eugene": { land: 825, ocean: 2220 },
+            "RI, Exeter": { land: 400, ocean: 1695 }, "MD, FINKSBURG": { land: 400, ocean: 1695 }, "MS, FLORENCE": { land: 550, ocean: 1695 },
+            "AR, Fayetteville": { land: 525, ocean: 1820 }, "MI, Flint": { land: 735, ocean: 1695 }, "FL, Fort Myers": { land: 450, ocean: 1695 },
+            "FL, Fort Pierce": { land: 500, ocean: 1695 }, "IN, Fort Wayne": { land: 675, ocean: 1695 }, "VA, Fredericksburg": { land: 425, ocean: 1695 },
+            "MA, Freetown": { land: 450, ocean: 1695 }, "CA, Fresno": { land: 425, ocean: 2220 }, "FL, Ft. Pierce": { land: 500, ocean: 1695 },
+            "TX, Ft. Worth": { land: 350, ocean: 1820 }, "GA, GAINESVILLE": { land: 425, ocean: 1695 }, "SC, GASTON": { land: 300, ocean: 1695 },
+            "PA, GRANTVILLE": { land: 400, ocean: 1695 }, "NE, GREENWOOD": { land: 750, ocean: 1695 }, "NJ, Glassboro East": { land: 285, ocean: 1695 },
+            "NJ, GLASSBORO WEST": { land: 285, ocean: 1695 }, "WA, Graham": { land: 875, ocean: 2220 }, "IN, HAMMOND": { land: 700, ocean: 1695 },
+            "IN, HARTFORD CITY": { land: 900, ocean: 1695 }, "NJ, HILLSBOROUGH": { land: 285, ocean: 1695 }, "FL, HOMESTEAD": { land: 450, ocean: 1695 },
+            "VA, Hampton": { land: 450, ocean: 1695 }, "PA, Harrisburg": { land: 400, ocean: 1695 }, "CT, Hartford": { land: 350, ocean: 1695 },
+            "CT, Hartford Springfield": { land: 375, ocean: 1695 }, "CA, Hayward": { land: 550, ocean: 2220 }, "MT, Helena": { land: 1600, ocean: 1695 },
+            "TX, Houston": { land: 250, ocean: 1820 }, "TX, Houston East": { land: 250, ocean: 1820 }, "IN, Indianapolis": { land: 725, ocean: 1695 },
+            "MI, Ionia": { land: 750, ocean: 1695 }, "MS, Jackson": { land: 550, ocean: 1695 }, "FL, Jacksonville": { land: 325, ocean: 1695 },
+            "KS, KANSAS CITY EAST": { land: 650, ocean: 1695 }, "KS, Kansas City": { land: 700, ocean: 1695 }, "TN, Knoxville": { land: 475, ocean: 1695 },
+            "MD, LAUREL": { land: 400, ocean: 1695 }, "KY, LAWRENCEBURG": { land: 650, ocean: 1695 }, "NY, LEROY": { land: 500, ocean: 1695 },
+            "KY, LEXINGTON": { land: 650, ocean: 1695 }, "GA, LOGANVILLE": { land: 400, ocean: 1695 }, "MI, Lansing": { land: 700, ocean: 1695 },
+            "NV, Las Vegas": { land: 400, ocean: 2220 }, "KY, Lexington East": { land: 650, ocean: 1695 }, "KY, Lexington West": { land: 650, ocean: 1695 },
+            "NE, Lincoln": { land: 725, ocean: 1695 }, "AR, Little Rock": { land: 525, ocean: 1820 }, "CA, Long Beach": { land: 260, ocean: 2220 },
+            "NY, Long Island": { land: 350, ocean: 1695 }, "TX, Longview": { land: 350, ocean: 1820 }, "CA, Los Angeles": { land: 275, ocean: 2220 },
+            "KY, Louisville": { land: 700, ocean: 1695 }, "NC, Lumberton": { land: 400, ocean: 1695 }, "ME, Lyman": { land: 550, ocean: 1695 },
+            "WI, MADISON": { land: 750, ocean: 1695 }, "TN, MADISONVILLE": { land: 475, ocean: 1695 }, "NY, MARLBORO": { land: 325, ocean: 1695 },
+            "MA, MENDON": { land: 450, ocean: 1695 }, "TX, MERCEDES": { land: 450, ocean: 1820 }, "FL, MIAMI": { land: 450, ocean: 1695 },
+            "FL, MIDWAY": { land: 450, ocean: 1695 }, "GA, Macon": { land: 375, ocean: 1695 }, "WI, Madison South": { land: 750, ocean: 1695 },
+            "CA, Martinez": { land: 525, ocean: 2220 }, "TX, Mcallen": { land: 450, ocean: 1820 }, "TN, Memphis": { land: 550, ocean: 1695 },
+            "FL, Miami South": { land: 450, ocean: 1695 }, "WI, Milwaukee": { land: 700, ocean: 1695 }, "WI, Milwaukee North": { land: 750, ocean: 1695 },
+            "WI, Milwaukee South": { land: 750, ocean: 1695 }, "MN, Minneapolis": { land: 800, ocean: 1695 }, "MN, Minneapolis North": { land: 775, ocean: 1695 },
+            "AL, Mobile": { land: 475, ocean: 1695 }, "AL, Mobile South": { land: 600, ocean: 1695 }, "AL, Montgomery": { land: 475, ocean: 1695 },
+            "CA, NAPA": { land: 575, ocean: 2220 }, "CT, NEW BRITAIN": { land: 350, ocean: 1695 }, "OH, NORTHFIELD": { land: 550, ocean: 1695 },
+            "TN, Nashville": { land: 500, ocean: 1695 }, "LA, New Orleans": { land: 450, ocean: 1820 }, "NY, Newburgh": { land: 350, ocean: 1695 },
+            "MA, North Boston": { land: 450, ocean: 1695 }, "SC, North Charleston": { land: 300, ocean: 1695 }, "MO, North Kansas City": { land: 650, ocean: 1695 },
+            "WA, North Seattle": { land: 875, ocean: 2220 }, "UT, Ogden": { land: 525, ocean: 2220 }, "OK, Oklahoma City": { land: 525, ocean: 1820 },
+            "FL, Orlando": { land: 400, ocean: 1695 }, "FL, Orlando North": { land: 425, ocean: 1695 }, "FL, Orlando South": { land: 400, ocean: 1695 },
+            "PA, PENNSBURG": { land: 325, ocean: 1695 }, "AR, PRAIRIE GROVE": { land: 525, ocean: 1820 }, "FL, PUNTA GORDA": { land: 450, ocean: 1695 },
+            "WA, Pasco": { land: 1050, ocean: 2220 }, "IL, Peoria": { land: 675, ocean: 1695 }, "PA, Philadelphia": { land: 325, ocean: 1695 },
+            "PA, Philadelphia East": { land: 325, ocean: 1695 }, "AZ, Phoenix": { land: 775, ocean: 1820 }, "PA, Pittsburgh North": { land: 500, ocean: 1695 },
+            "PA, Pittsburgh South": { land: 525, ocean: 1695 }, "PA, Pittsburgh West": { land: 525, ocean: 1695 }, "OR, Portland": { land: 875, ocean: 2220 },
+            "OR, Portland North": { land: 875, ocean: 2220 }, "OR, Portland South": { land: 875, ocean: 2220 }, "FL, Punta Gorda South": { land: 450, ocean: 1695 },
+            "FL, RIVERVIEW": { land: 425, ocean: 1695 }, "MO, ROGERSVILLE": { land: 775, ocean: 1695 }, "NC, Raleigh": { land: 400, ocean: 1695 },
+            "NC, Raleigh North": { land: 400, ocean: 1695 }, "CA, Rancho Cucamonga": { land: 275, ocean: 2220 }, "CA, Redding": { land: 600, ocean: 2220 },
+            "NV, Reno": { land: 600, ocean: 2220 }, "VA, Richmond": { land: 440, ocean: 1695 }, "VA, Richmond East": { land: 475, ocean: 1695 },
+            "NY, Rochester": { land: 525, ocean: 1695 }, "CA, SAN MARTIN": { land: 525, ocean: 2220 }, "CA, SO Sacramento": { land: 525, ocean: 2220 },
+            "CA, Sacramento": { land: 525, ocean: 2220 }, "UT, Salt Lake City": { land: 575, ocean: 2220 }, "TX, San Antonio": { land: 350, ocean: 1820 },
+            "CA, San Bernardino": { land: 275, ocean: 2220 }, "CA, San Diego": { land: 325, ocean: 2220 }, "CA, San Jose": { land: 525, ocean: 2220 },
+            "GA, Savannah": { land: 240, ocean: 1695 }, "PA, Scranton": { land: 375, ocean: 1695 }, "DE, Seaford": { land: 400, ocean: 1695 },
+            "LA, Shreveport": { land: 400, ocean: 1820 }, "MO, Sikeston": { land: 725, ocean: 1695 }, "NJ, Somerville": { land: 300, ocean: 1695 },
+            "MA, South Boston": { land: 450, ocean: 1695 }, "SC, Spartanburg": { land: 375, ocean: 1695 }, "WA, Spokane": { land: 1050, ocean: 2220 },
+            "MO, Springfield": { land: 700, ocean: 1695 }, "MN, St. Cloud": { land: 825, ocean: 1695 }, "MO, St. Louis": { land: 650, ocean: 1695 },
+            "CA, Sun Valley": { land: 275, ocean: 2220 }, "NY, Syracuse": { land: 450, ocean: 1695 }, "TX, TEMPLE": { land: 350, ocean: 1820 },
+            "FL, Tallahassee": { land: 450, ocean: 1695 }, "FL, Tampa South": { land: 425, ocean: 1695 }, "AL, Tanner": { land: 475, ocean: 1695 },
+            "GA, Tifton": { land: 375, ocean: 1695 }, "NJ, Trenton": { land: 285, ocean: 1695 }, "AZ, Tucson": { land: 475, ocean: 2220 },
+            "OK, Tulsa": { land: 575, ocean: 1820 }, "CA, Vallejo": { land: 500, ocean: 2220 }, "CA, Van Nuys": { land: 275, ocean: 2220 },
+            "MD, WALDORF": { land: 400, ocean: 1695 }, "DC, WASHINGTON DC": { land: 400, ocean: 1695 }, "TX, WILMER": { land: 350, ocean: 1820 },
+            "NJ, WINDSOR": { land: 285, ocean: 1695 }, "OR, WOODBURN": { land: 875, ocean: 2220 }, "TX, Waco": { land: 350, ocean: 1820 },
+            "KY, Walton": { land: 650, ocean: 1695 }, "IA, Waterloo": { land: 800, ocean: 1695 }, "FL, West Palm Beach": { land: 450, ocean: 1695 },
+            "MA, West Warren": { land: 450, ocean: 1695 }, "IL, Wheeling": { land: 650, ocean: 1695 }, "KS, Wichita": { land: 700, ocean: 1820 },
+            "ME, Windham": { land: 550, ocean: 1695 }, "PA, York Haven": { land: 425, ocean: 1695 }, "CA, Menton": { land: 300, ocean: 2220 },
+            "VT, RUTLAND": { land: 600, ocean: 1695 }, "OH, Barberton": { land: 575, ocean: 1695 }, "NC, MEBANE": { land: 400, ocean: 1695 },
+            "NC, GASTONIA": { land: 425, ocean: 1695 }, "GA, FAIRBURN": { land: 425, ocean: 1695 }, "MI, WAYLAND": { land: 850, ocean: 1695 },
+            "TX, NORTH AUSTIN": { land: 400, ocean: 1820 }, "WA, Spanaway": { land: 850, ocean: 2220 }, "FL, TAMPA NORTH": { land: 425, ocean: 1695 },
+            "CA, Santa Clarita": { land: 350, ocean: 2220 }, "FL, CLEWISTON": { land: 525, ocean: 1695 }, "FL, OCALA": { land: 425, ocean: 1695 },
+            "NV, LAS VEGAS WEST": { land: 400, ocean: 2220 }, "MT, BILLINGS": { land: 800, ocean: 1775 }, "MT, HELENA": { land: 875, ocean: 1775 },
+            "TX, LUFKIN": { land: 375, ocean: 1820 }, "NC, MOCKSVILLE": { land: 425, ocean: 1695 }, "MO, COLUMBIA": { land: 700, ocean: 1695 },
+            "IL, SOUTHERN ILLINOIS": { land: 700, ocean: 1695 }, "UT, OGDEN": { land: 1125, ocean: 1820 }, "AL, CUSSETA": { land: 500, ocean: 1695 },
+            "CA, VAN NUYS": { land: 1150, ocean: 1820 }, "CA, SUN VALLEY": { land: 1150, ocean: 1820 }, "LA, VINTON": { land: 400, ocean: 1820 },
+            "NC, Lagrange": { land: 500, ocean: 1695 }
+        },
+        "IAAI": {
+            "TX, Abilene": { land: 460, ocean: 1820 }, "CA, Ace - Carson": { land: 275, ocean: 2220 }, "CA, Ace - Perris": { land: 300, ocean: 2220 },
+            "CA, Ace - Perris 2": { land: 300, ocean: 2220 }, "OH, Akron-Canton": { land: 575, ocean: 1695 }, "NY, Albany": { land: 375, ocean: 1695 },
+            "NM, Albuquerque": { land: 675, ocean: 1820 }, "PA, Altoona": { land: 500, ocean: 1695 }, "TX, Amarillo": { land: 525, ocean: 1820 },
+            "CA, Anaheim": { land: 250, ocean: 2220 }, "CA, Anaheim Consolidated": { land: 1150, ocean: 1820 }, "WI, Appleton": { land: 825, ocean: 1695 },
+            "NC, Asheville": { land: 450, ocean: 1695 }, "KY, Ashland": { land: 600, ocean: 1695 }, "GA, Atlanta": { land: 400, ocean: 1695 },
+            "GA, Atlanta East": { land: 400, ocean: 1695 }, "GA, Atlanta North": { land: 400, ocean: 1695 }, "GA, Atlanta South": { land: 400, ocean: 1695 },
+            "TX, Austin": { land: 350, ocean: 1820 }, "TX, Austin North": { land: 350, ocean: 1820 }, "NJ, Avenel New Jersey": { land: 250, ocean: 1695 },
+            "MD, Baltimore": { land: 400, ocean: 1695 }, "LA, Baton Rouge": { land: 450, ocean: 1820 }, "MT, Billings": { land: 1600, ocean: 1695 },
+            "AL, Birmingham": { land: 475, ocean: 1695 }, "ID, Boise": { land: 850, ocean: 2220 }, "MA, Boston": { land: 450, ocean: 1695 },
+            "MA, Boston - Shirley": { land: 450, ocean: 1695 }, "KY, Bowling Green": { land: 700, ocean: 1695 }, "PA, Bridgeport": { land: 325, ocean: 1695 },
+            "WV, Buckhannon": { land: 600, ocean: 1695 }, "NY, Buffalo": { land: 550, ocean: 1695 }, "VT, Burlington": { land: 550, ocean: 1695 },
+            "TX, CAT HOUSTON": { land: 250, ocean: 1820 }, "NJ, Carteret": { land: 300, ocean: 1695 }, "WY, Casper": { land: 1050, ocean: 2220 },
+            "NJ, Central New Jersey": { land: 285, ocean: 1695 }, "SC, Charleston": { land: 275, ocean: 1695 }, "NC, Charlotte": { land: 400, ocean: 1695 },
+            "TN, Chattanooga": { land: 500, ocean: 1695 }, "IL, Chicago-North": { land: 725, ocean: 1695 }, "IL, Chicago-South": { land: 700, ocean: 1695 },
+            "IL, Chicago-West": { land: 650, ocean: 1695 }, "OH, Cincinnati": { land: 575, ocean: 1695 }, "OH, Cincinnati-South": { land: 575, ocean: 1695 },
+            "FL, Clearwater": { land: 450, ocean: 1695 }, "OH, Cleveland": { land: 550, ocean: 1695 }, "CO, Colorado Springs": { land: 700, ocean: 1820 },
+            "CA, Colton": { land: 275, ocean: 2220 }, "SC, Columbia": { land: 300, ocean: 1695 }, "OH, Columbus": { land: 575, ocean: 1695 },
+            "NC, Concord": { land: 400, ocean: 1695 }, "TX, Corpus Christi": { land: 350, ocean: 1820 }, "VA, Culpeper": { land: 400, ocean: 1695 },
+            "TX, Dallas": { land: 350, ocean: 1820 }, "TX, Dallas/Ft Worth": { land: 350, ocean: 1820 }, "IA, Davenport": { land: 750, ocean: 1695 },
+            "OH, Dayton": { land: 550, ocean: 1695 }, "CO, Denver": { land: 700, ocean: 1820 }, "CO, Denver East": { land: 700, ocean: 1820 },
+            "IA, Des Moines": { land: 750, ocean: 1695 }, "MI, Detroit": { land: 700, ocean: 1695 }, "AL, Dothan": { land: 450, ocean: 1695 },
+            "MD, Dundalk": { land: 400, ocean: 1695 }, "TX, El Paso": { land: 575, ocean: 1820 }, "CA, East Bay": { land: 525, ocean: 2220 },
+            "MD, Elkton": { land: 400, ocean: 1695 }, "NJ, Englishtown": { land: 285, ocean: 1695 }, "PA, Erie": { land: 600, ocean: 1695 },
+            "OR, Eugene": { land: 800, ocean: 2220 }, "ND, Fargo": { land: 1225, ocean: 1695 }, "AR, Fayetteville": { land: 525, ocean: 1820 },
+            "MI, Flint": { land: 735, ocean: 1695 }, "CA, Fontana": { land: 300, ocean: 2220 }, "FL, Fort Myers": { land: 450, ocean: 1695 },
+            "FL, Fort Pierce": { land: 425, ocean: 1695 }, "IN, Fort Wayne": { land: 675, ocean: 1695 }, "TX, Fort Worth North": { land: 375, ocean: 1820 },
+            "VA, Fredericksburg-South": { land: 400, ocean: 1695 }, "CA, Fremont": { land: 475, ocean: 2220 }, "CA, Fresno": { land: 425, ocean: 2220 },
+            "MI, Grand Rapids": { land: 750, ocean: 1695 }, "NC, Greensboro": { land: 425, ocean: 1695 }, "SC, Greenville": { land: 350, ocean: 1695 },
+            "MS, Grenada": { land: 550, ocean: 1695 }, "MS, Gulf Coast": { land: 525, ocean: 1695 }, "CT, Hartford": { land: 375, ocean: 1695 },
+            "CT, Hartford-South": { land: 350, ocean: 1695 }, "CA, High Desert": { land: 325, ocean: 2220 }, "NC, High Point": { land: 450, ocean: 1695 },
+            "TX, Houston": { land: 250, ocean: 1820 }, "TX, Houston South": { land: 250, ocean: 1820 }, "TX, Houston-North": { land: 250, ocean: 1820 },
+            "AL, Huntsville": { land: 475, ocean: 1695 }, "IN, Indianapolis": { land: 675, ocean: 1695 }, "IN, Indianapolis South": { land: 675, ocean: 1695 },
+            "MS, Jackson": { land: 525, ocean: 1695 }, "FL, Jacksonville": { land: 325, ocean: 1695 }, "KS, Kansas City": { land: 700, ocean: 1695 },
+            "MO, Kansas City East": { land: 650, ocean: 1695 }, "TN, Knoxville": { land: 500, ocean: 1695 }, "MD, LAUREL": { land: 400, ocean: 1695 },
+            "LA, Lafayette": { land: 400, ocean: 1820 }, "NV, Las Vegas": { land: 400, ocean: 2220 }, "SC, Lexington": { land: 325, ocean: 1695 },
+            "IL, Lincoln": { land: 725, ocean: 1695 }, "AR, Little Rock": { land: 525, ocean: 1820 }, "NY, Long Island": { land: 350, ocean: 1695 },
+            "TX, Longview": { land: 350, ocean: 1820 }, "CA, Los Angeles": { land: 250, ocean: 2220 }, "CA, Los Angeles South": { land: 265, ocean: 2220 },
+            "KY, Louisville": { land: 650, ocean: 1695 }, "KY, Louisville North": { land: 650, ocean: 1695 }, "TX, Lubbock": { land: 525, ocean: 1820 },
+            "FL, MIAMI": { land: 450, ocean: 1695 }, "GA, Macon": { land: 400, ocean: 1695 }, "NH, Manchester": { land: 475, ocean: 1695 },
+            "TX, Mcallen": { land: 450, ocean: 1820 }, "TN, Memphis": { land: 550, ocean: 1695 }, "MD, Metro DC": { land: 400, ocean: 1695 },
+            "FL, Miami-North": { land: 450, ocean: 1695 }, "WI, Milwaukee": { land: 750, ocean: 1695 }, "MN, Minneapolis South": { land: 800, ocean: 1695 },
+            "MN, Minneapolis/St. Paul": { land: 725, ocean: 1695 }, "MT, Missoula": { land: 1600, ocean: 1695 }, "NJ, NORTHERN NEW JERSEY": { land: 325, ocean: 1695 },
+            "TN, Nashville": { land: 500, ocean: 1695 }, "DE, New Castle": { land: 375, ocean: 1695 }, "LA, New Orleans": { land: 450, ocean: 1820 },
+            "LA, New Orleans East": { land: 450, ocean: 1695 }, "NY, Newburgh": { land: 300, ocean: 1695 }, "CA, North Hollywood": { land: 275, ocean: 2220 },
+            "VA, Northern Virginia": { land: 400, ocean: 1695 }, "OK, Oklahoma City": { land: 525, ocean: 1820 }, "NE, Omaha": { land: 850, ocean: 1695 },
+            "NE, Omaha South": { land: 850, ocean: 1695 }, "FL, Orlando": { land: 400, ocean: 1695 }, "FL, Orlando-North": { land: 425, ocean: 1695 },
+            "KY, Paducah": { land: 700, ocean: 1695 }, "FL, Pensacola": { land: 450, ocean: 1695 }, "TX, Permian Basin": { land: 460, ocean: 1820 },
+            "PA, Philadelphia": { land: 325, ocean: 1695 }, "PA, Philadelphia East": { land: 325, ocean: 1695 }, "AZ, Phoenix": { land: 425, ocean: 2220 },
+            "PA, Pittsburgh": { land: 500, ocean: 1695 }, "PA, Pittsburgh-North": { land: 500, ocean: 1695 }, "NJ, Port Murray": { land: 325, ocean: 1695 },
+            "WI, Portage": { land: 750, ocean: 1695 }, "OR, Portland": { land: 850, ocean: 2220 }, "ME, Portland - Gorham": { land: 550, ocean: 1695 },
+            "OR, Portland South": { land: 850, ocean: 2220 }, "OR, Portland West": { land: 850, ocean: 2220 }, "RI, Providence": { land: 400, ocean: 1695 },
+            "VA, Pulaski": { land: 500, ocean: 1695 }, "NC, Raleigh": { land: 400, ocean: 1695 }, "NV, Reno": { land: 600, ocean: 2220 },
+            "VA, Richmond": { land: 390, ocean: 1695 }, "CA, Riverside": { land: 300, ocean: 2220 }, "VA, Roanoke": { land: 550, ocean: 1695 },
+            "NY, Rochester": { land: 525, ocean: 1695 }, "TX, SAN ANTONIO": { land: 350, ocean: 1820 }, "CA, SAN BERNARDINO": { land: 275, ocean: 2220 },
+            "CA, Sacramento": { land: 475, ocean: 2220 }, "UT, Salt Lake City": { land: 525, ocean: 2220 }, "TX, San Antonio-South": { land: 350, ocean: 1820 },
+            "CA, San Diego": { land: 325, ocean: 2220 }, "CA, Santa Clarita": { land: 325, ocean: 2220 }, "GA, Savannah": { land: 240, ocean: 1695 },
+            "NJ, Sayreville": { land: 275, ocean: 1695 }, "PA, Scranton": { land: 375, ocean: 1695 }, "WA, Seattle": { land: 275, ocean: 1775 },
+            "WV, Shady Spring": { land: 600, ocean: 1695 }, "LA, Shreveport": { land: 400, ocean: 1820 }, "SD, Sioux Falls": { land: 1075, ocean: 1695 },
+            "IN, South Bend": { land: 675, ocean: 1695 }, "NJ, Southern New Jersey": { land: 315, ocean: 1695 }, "WA, Spokane": { land: 450, ocean: 1775 },
+            "MO, Springfield": { land: 675, ocean: 1695 }, "MN, St. Cloud": { land: 775, ocean: 1695 }, "IL, St. Louis": { land: 675, ocean: 1695 },
+            "NY, Staten Island": { land: 350, ocean: 1695 }, "VA, Suffolk": { land: 475, ocean: 1695 }, "NY, Syracuse": { land: 425, ocean: 1695 },
+            "FL, Tampa": { land: 425, ocean: 1695 }, "FL, Tampa North": { land: 425, ocean: 1695 }, "MA, Taunton": { land: 450, ocean: 1695 },
+            "MA, Templeton": { land: 450, ocean: 1695 }, "VA, Tidewater": { land: 450, ocean: 1695 }, "GA, Tifton": { land: 375, ocean: 1695 },
+            "AZ, Tucson": { land: 475, ocean: 2220 }, "OK, Tulsa": { land: 550, ocean: 1820 }, "FL, West Palm Beach": { land: 475, ocean: 1695 },
+            "CO, Western Colorado": { land: 1150, ocean: 1820 }, "KS, Wichita": { land: 675, ocean: 1820 }, "NC, Wilmington": { land: 450, ocean: 1695 },
+            "PA, York Springs": { land: 400, ocean: 1695 }, "CA, Stockton": { land: 500, ocean: 2220 }, "NY, Monticello": { land: 350, ocean: 1695 },
+            "CA, Sacramento West": { land: 500, ocean: 2220 }, "AL, Mobile": { land: 475, ocean: 1695 }
+        }
+    };
+
+    // Переменные состояния США
+    let currentDiscountUSA = 0;
+    let usaPortVal = 'Gdansk'; // Gdansk / Constanta
+    let usaDrivetrainVal = 'Повний привід';
+    let usaUnitVal = 'милі';
+
+    function setDiscountUSA(val, btn) {
+        currentDiscountUSA = val;
+        btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcUSA();
+    }
+
+    function setUsaPort(port, btn) {
+        usaPortVal = port;
+        document.querySelectorAll('.btn-usa-port').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcUSA();
+    }
+
+    function setUsaDrivetrain(dt, btn) {
+        usaDrivetrainVal = dt;
+        document.querySelectorAll('.btn-usa-drivetrain').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcUSA();
+    }
+
+    function setUsaUnit(unit, btn) {
+        usaUnitVal = unit;
+        document.querySelectorAll('.btn-usa-unit').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcUSA();
+    }
+
+    function onAuctionChangeUSA() {
+        const auction = document.getElementById('usa_auction').value;
+        const datalist = document.getElementById('usa_locations_list');
+        datalist.innerHTML = '';
+        for (let city in (logisticsUSA[auction] || {})) {
+            let opt = document.createElement('option'); opt.value = city; datalist.appendChild(opt);
+        }
+        calcUSA();
+    }
+
+    function onFuelChangeUSA() {
+        const fuel = document.getElementById('usa_fuel_type').value;
+        document.getElementById('usa_engine_label').innerText = fuel === 'electric' ? "8. Розмір батареї (кВт⋅год)" : "8. Об'єм двигуна (см³)";
+        calcUSA();
+    }
+
+    function getCopartFee(bid) {
+        if (bid <= 0) return 0;
+        let priceFee = 0;
+        if (bid < 100) priceFee = 1.00;
+        else if (bid < 200) priceFee = 25.00;
+        else if (bid < 300) priceFee = 60.00;
+        else if (bid < 350) priceFee = 85.00;
+        else if (bid < 400) priceFee = 100.00;
+        else if (bid < 450) priceFee = 125.00;
+        else if (bid < 500) priceFee = 135.00;
+        else if (bid < 550) priceFee = 145.00;
+        else if (bid < 600) priceFee = 155.00;
+        else if (bid < 700) priceFee = 170.00;
+        else if (bid < 800) priceFee = 195.00;
+        else if (bid < 900) priceFee = 215.00;
+        else if (bid < 1000) priceFee = 230.00;
+        else if (bid < 1200) priceFee = 250.00;
+        else if (bid < 1300) priceFee = 270.00;
+        else if (bid < 1400) priceFee = 285.00;
+        else if (bid < 1500) priceFee = 300.00;
+        else if (bid < 1600) priceFee = 315.00;
+        else if (bid < 1700) priceFee = 330.00;
+        else if (bid < 1800) priceFee = 350.00;
+        else if (bid < 2000) priceFee = 370.00;
+        else if (bid < 2400) priceFee = 390.00;
+        else if (bid < 2500) priceFee = 425.00;
+        else if (bid < 3000) priceFee = 460.00;
+        else if (bid < 3500) priceFee = 505.00;
+        else if (bid < 4000) priceFee = 555.00;
+        else if (bid < 4500) priceFee = 600.00;
+        else if (bid < 5000) priceFee = 625.00;
+        else if (bid < 5500) priceFee = 650.00;
+        else if (bid < 6000) priceFee = 675.00;
+        else if (bid < 6500) priceFee = 700.00;
+        else if (bid < 7000) priceFee = 720.00;
+        else if (bid < 7500) priceFee = 755.00;
+        else if (bid < 8000) priceFee = 775.00;
+        else if (bid < 8500) priceFee = 800.00;
+        else if (bid < 10000) priceFee = 820.00;
+        else if (bid < 11500) priceFee = 850.00;
+        else if (bid < 12000) priceFee = 860.00;
+        else if (bid < 12500) priceFee = 875.00;
+        else if (bid < 15000) priceFee = 890.00;
+        else priceFee = bid * 0.06;
+
+        let liveBidFee = 0;
+        if (bid < 100) liveBidFee = 0;
+        else if (bid < 500) liveBidFee = 50.00;
+        else if (bid < 1000) liveBidFee = 65.00;
+        else if (bid < 1500) liveBidFee = 85.00;
+        else if (bid < 2000) liveBidFee = 95.00;
+        else if (bid < 4000) liveBidFee = 110.00;
+        else if (bid < 6000) liveBidFee = 125.00;
+        else if (bid < 8000) liveBidFee = 145.00;
+        else liveBidFee = 160.00;
+
+        const fixedFees = 150; 
+        return priceFee + liveBidFee + fixedFees;
+    }
+
+    function getIAAIFee(bid) {
+        if (bid <= 0) return 0;
+        let priceFee = 0;
+        if (bid < 100) priceFee = 1.00;
+        else if (bid < 200) priceFee = 25.00;
+        else if (bid < 300) priceFee = 60.00;
+        else if (bid < 350) priceFee = 85.00;
+        else if (bid < 400) priceFee = 100.00;
+        else if (bid < 450) priceFee = 125.00;
+        else if (bid < 500) priceFee = 135.00;
+        else if (bid < 550) priceFee = 145.00;
+        else if (bid < 600) priceFee = 155.00;
+        else if (bid < 700) priceFee = 170.00;
+        else if (bid < 800) priceFee = 195.00;
+        else if (bid < 900) priceFee = 215.00;
+        else if (bid < 1000) priceFee = 230.00;
+        else if (bid < 1200) priceFee = 250.00;
+        else if (bid < 1300) priceFee = 270.00;
+        else if (bid < 1400) priceFee = 285.00;
+        else if (bid < 1500) priceFee = 300.00;
+        else if (bid < 1600) priceFee = 315.00;
+        else if (bid < 1700) priceFee = 330.00;
+        else if (bid < 1800) priceFee = 350.00;
+        else if (bid < 2000) priceFee = 370.00;
+        else if (bid < 2400) priceFee = 390.00;
+        else if (bid < 2500) priceFee = 425.00;
+        else if (bid < 3000) priceFee = 460.00;
+        else if (bid < 3500) priceFee = 505.00;
+        else if (bid < 4000) priceFee = 555.00;
+        else if (bid < 4500) priceFee = 600.00;
+        else if (bid < 5000) priceFee = 625.00;
+        else if (bid < 5500) priceFee = 650.00;
+        else if (bid < 6000) priceFee = 675.00;
+        else if (bid < 6500) priceFee = 700.00;
+        else if (bid < 7000) priceFee = 720.00;
+        else if (bid < 7500) priceFee = 755.00;
+        else if (bid < 8000) priceFee = 775.00;
+        else if (bid < 8500) priceFee = 800.00;
+        else if (bid < 10000) priceFee = 820.00;
+        else if (bid < 11500) priceFee = 850.00;
+        else if (bid < 12000) priceFee = 860.00;
+        else if (bid < 12500) priceFee = 875.00;
+        else if (bid < 15000) priceFee = 890.00;
+        else priceFee = bid * 0.06;
+
+        let liveBidFee = 0;
+        if (bid < 100) liveBidFee = 0;
+        else if (bid < 500) liveBidFee = 50.00;
+        else if (bid < 1000) liveBidFee = 65.00;
+        else if (bid < 1500) liveBidFee = 85.00;
+        else if (bid < 2000) liveBidFee = 95.00;
+        else if (bid < 4000) liveBidFee = 110.00;
+        else if (bid < 6000) liveBidFee = 125.00;
+        else if (bid < 8000) liveBidFee = 145.00;
+        else liveBidFee = 160.00;
+
+        const fixedFees = 160; 
+        return priceFee + liveBidFee + fixedFees;
+    }
+
+    function calcUSA() {
+        const name = document.getElementById('usa_name').value.trim() || "ELVION AUTO";
+        const vin = document.getElementById('usa_vin').value.trim();
+        const mgrName = document.getElementById('usa_manager_name').value.trim() || "...";
+        const mgrPhone = document.getElementById('usa_manager_phone').value.trim() || "+380XXXXXXXXX";
+
+        // Заголовки
+        document.getElementById('res_usa_title').innerText = name;
+        document.getElementById('res_usa_vin_title').innerText = vin ? 'VIN: ' + vin : 'VIN: XXXXXXXXXXXXXXXXX';
+        document.getElementById('out_usa_mgr_name').innerText = "Ваш персональний менеджер " + mgrName;
+        document.getElementById('out_usa_mgr_phone').innerText = mgrPhone;
+
+        // Дублируем менеджера в раздел Корея
+        document.getElementById('out_kor_mgr_name').innerText = "Ваш персональний менеджер " + mgrName;
+        document.getElementById('out_kor_mgr_phone').innerText = mgrPhone;
+
+        const bid = parseFloat(document.getElementById('usa_bid').value) || 0;
+        const auction = document.getElementById('usa_auction').value;
+        const location = document.getElementById('usa_location').value.trim();
+        const bodyType = document.getElementById('usa_body_type').value;
+        const fuelType = document.getElementById('usa_fuel_type').value; // gasoline, hybrid, diesel, electric
+        const year = parseInt(document.getElementById('usa_year').value) || 2020;
+        const engineVal = parseFloat(document.getElementById('usa_engine_val').value) || 0;
+        const extraTitle = document.getElementById('usa_extra_title').value.trim();
+        const extraVal = parseFloat(document.getElementById('usa_extra_val').value) || 0;
+
+        const mileageVal = parseFloat(document.getElementById('usa_mileage_val').value) || 0;
+
+        if (extraTitle !== "") {
+            document.getElementById('row_out_usa_extra').style.display = 'block';
+            document.getElementById('out_usa_extra_title').innerText = extraTitle + ':';
+            document.getElementById('out_usa_extra_val').innerText = Math.round(extraVal) + ' $';
+        } else { 
+            document.getElementById('row_out_usa_extra').style.display = 'none'; 
+        }
+
+        let aucFee = (auction === "Copart") ? getCopartFee(bid) : getIAAIFee(bid);
+        let locData = (logisticsUSA[auction] && logisticsUSA[auction][location]) ? logisticsUSA[auction][location] : { land: 350, ocean: 1600 };
+        
+        let shipUSA = locData.land + (bodyType === 'suv' ? 100 : 0);
+        let baseOcean = bodyType === 'sedan' ? locData.ocean - 350 : bodyType === 'crossover' ? locData.ocean - 250 : bodyType === 'suv' ? (locData.ocean - 350) * 2 : locData.ocean - 870;
+
+        // Если выбрана Констанция - океан увеличивается на 200$
+        let shipOcean = baseOcean + (usaPortVal === 'Constanta' ? 200 : 0);
+
+        // Названия в выгрузке и текстовая стрелка маршрута
+        const portName = usaPortVal === 'Constanta' ? 'Констанція' : 'Гданськ';
+        if (usaPortVal === 'Constanta') {
+            document.getElementById('lbl_usa_ocean').innerText = "США - Констанція:";
+            document.getElementById('lbl_usa_ukraine').innerText = "Констанція - Одеса:";
+        } else {
+            document.getElementById('lbl_usa_ocean').innerText = "США - Гданськ:";
+            document.getElementById('lbl_usa_ukraine').innerText = "Гданськ - Рівне:";
+        }
+        document.getElementById('usa_route_text').innerText = `Аукціон США ➔ Порт ➔ Океан ➔ ${portName} ➔ Україна`;
+
+        let rivneShip = bodyType === 'moto' ? 650 : 950;
+        let broker = 700;
+        let ins = (bid + aucFee) * 0.025 + 150;
+        let swift = (bid + aucFee + locData.land + locData.ocean + 100) * 0.01 + 175;
+
+        // Расчет растаможки (гибрид считается как бензин)
+        let duty = 0, excise = 0, vat = 0, customs = 0;
+        if (fuelType === 'electric') {
+            excise = engineVal; 
+            vat = (bid + aucFee + 1950 + excise * 1.15) * 0.2; 
+            customs = vat + excise * 1.15 + 30;
+        } else {
+            duty = (bid + aucFee + 1950) * 0.1;
+            let ageCoeff = Math.min(Math.max(2026 - year - 1, 1), 15);
+            // Гибрид и бензин используют одну и ту же базовую ставку (50 / 100)
+            let calcFuel = (fuelType === 'hybrid') ? 'gasoline' : fuelType;
+            let baseRate = calcFuel === 'gasoline' ? (engineVal <= 3000 ? 50 : 100) : (engineVal <= 3500 ? 75 : 150);
+            excise = baseRate * (engineVal / 1000) * ageCoeff;
+            vat = (bid + aucFee + 1950 + duty + excise * 1.15) * 0.2;
+            customs = vat + duty + excise * 1.15 + 30;
+        }
+
+        let services = 500 - currentDiscountUSA;
+        let p1 = bid + aucFee + shipUSA + shipOcean + rivneShip + broker + ins + swift + (extraTitle !== "" ? extraVal : 0);
+        let p2 = customs + services;
+
+        // Заполнение данных платежей
+        document.getElementById('out_usa_car_val').innerText = Math.round(bid) + ' $';
+        document.getElementById('out_usa_auc').innerText = Math.round(aucFee) + ' $';
+        document.getElementById('out_usa_ship').innerText = Math.round(shipUSA) + ' $';
+        document.getElementById('out_usa_gdansk').innerText = Math.round(shipOcean) + ' $';
+        document.getElementById('out_usa_rivne').innerText = Math.round(rivneShip) + ' $';
+        document.getElementById('out_usa_broker').innerText = Math.round(broker) + ' $';
+        document.getElementById('out_usa_ins').innerText = Math.round(ins) + ' $';
+        document.getElementById('out_usa_swift').innerText = Math.round(swift) + ' $';
+        document.getElementById('out_usa_p1').innerText = Math.round(p1).toLocaleString() + ' $';
+        document.getElementById('out_usa_customs').innerText = Math.round(customs).toLocaleString() + ' $';
+        document.getElementById('out_usa_services').innerText = Math.round(services) + ' $';
+        document.getElementById('out_usa_p2').innerText = Math.round(p2).toLocaleString() + ' $';
+        document.getElementById('total_usa').innerText = '$ ' + Math.round(p1 + p2).toLocaleString();
+
+        // Заполнение ТТХ
+        let fuelText = "Бензин";
+        if (fuelType === 'hybrid') fuelText = "Гібрид";
+        else if (fuelType === 'diesel') fuelText = "Дизель";
+        else if (fuelType === 'electric') fuelText = "Електро";
+
+        let engineDisplay = (fuelType === 'electric') ? (engineVal + " кВт⋅год") : ((engineVal / 1000).toFixed(1) + " л");
+
+        document.getElementById('out_usa_spec_engine').innerText = engineDisplay;
+        document.getElementById('out_usa_spec_drivetrain').innerText = usaDrivetrainVal;
+        document.getElementById('out_usa_spec_mileage').innerText = mileageVal.toLocaleString() + " " + usaUnitVal;
+        document.getElementById('out_usa_spec_fuel').innerText = fuelText;
+    }
+
+    function readAndDisplayImage(file, imgId, placeholderId) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.getElementById(imgId);
+            img.src = e.target.result;
+            img.style.display = 'block';
+            document.getElementById(placeholderId).style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Инициализация событий для вставки фото из буфера (Ctrl+V) без открытия файлового диалога
+    document.addEventListener('DOMContentLoaded', function() {
+        const containerUSA = document.getElementById('usa_photo_container');
+        if (containerUSA) {
+            containerUSA.addEventListener('click', function() { containerUSA.focus(); });
+            containerUSA.addEventListener('paste', function(e) {
+                const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+                for (let index in items) {
+                    const item = items[index];
+                    if (item.kind === 'file' && item.type.indexOf('image') !== -1) {
+                        const blob = item.getAsFile();
+                        readAndDisplayImage(blob, 'usa_photo_img', 'usa_photo_placeholder');
+                        e.preventDefault();
+                        break;
+                    }
+                }
+            });
+        }
+
+        const containerKOR = document.getElementById('kor_photo_container');
+        if (containerKOR) {
+            containerKOR.addEventListener('click', function() { containerKOR.focus(); });
+            containerKOR.addEventListener('paste', function(e) {
+                const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+                for (let index in items) {
+                    const item = items[index];
+                    if (item.kind === 'file' && item.type.indexOf('image') !== -1) {
+                        const blob = item.getAsFile();
+                        readAndDisplayImage(blob, 'kor_photo_img', 'kor_photo_placeholder');
+                        e.preventDefault();
+                        break;
+                    }
+                }
+            });
+        }
+    });
+
+    // ================= СКРИПТ КОРЕЯ =================
+    let korShipVal = 200;
+    let korInspectVal = 200;
+    let korDiscVal = 0;
+    let korPortVal = 'Gdansk';
+    let korDrivetrainVal = 'Повний привід';
+
+    function setKorPort(port, btn) {
+        korPortVal = port;
+        document.querySelectorAll('.btn-kor-port').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcKorea();
+    }
+
+    function setKorDrivetrain(dt, btn) {
+        korDrivetrainVal = dt;
+        document.querySelectorAll('.btn-kor-drivetrain').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcKorea();
+    }
+
+    function setKorShip(val, btn) {
+        korShipVal = val;
+        document.querySelectorAll('.btn-kor-ship').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcKorea();
+    }
+    function setKorInspect(val, btn) {
+        korInspectVal = val;
+        document.querySelectorAll('.btn-kor-inspect').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcKorea();
+    }
+    function setKorDiscount(val, btn) {
+        korDiscVal = val;
+        document.querySelectorAll('.btn-kor-disc').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcKorea();
+    }
+
+    function onKorBrandChange() {
+        const brand = document.getElementById('kor_brand').value;
+        const modelSelect = document.getElementById('kor_model');
+        modelSelect.innerHTML = '<option value="">-- Оберіть модель --</option>';
+        document.getElementById('kor_manual_name').value = '';
+
+        if (brand && koreaPassRates[brand]) {
+            for (let model in koreaPassRates[brand]) {
+                let opt = document.createElement('option');
+                opt.value = model;
+                opt.innerText = model;
+                modelSelect.appendChild(opt);
+            }
+        }
+        calcKorea();
+    }
+
+    function onKorModelChange() {
+        document.getElementById('kor_manual_name').value = '';
+        calcKorea();
+    }
+
+    function onKorManualInput() {
+        document.getElementById('kor_brand').value = '';
+        document.getElementById('kor_model').innerHTML = '<option value="">-- Спочатку оберіть марку --</option>';
+        calcKorea();
+    }
+
+    function resetKorBrand() {
+        document.getElementById('kor_brand').value = '';
+        document.getElementById('kor_model').innerHTML = '<option value="">-- Спочатку оберіть марку --</option>';
+        document.getElementById('kor_manual_name').value = '';
+        calcKorea();
+    }
+
+    function calcKorea() {
+        const year = parseInt(document.getElementById('kor_year').value) || 2020;
+        const vin = document.getElementById('kor_vin').value.trim();
+        const fuel = document.getElementById('kor_fuel').value; // gasoline, hybrid, lpg, diesel
+        const body = document.getElementById('kor_body').value;
+        const engine = parseFloat(document.getElementById('kor_engine').value) || 0;
+        const mileage = parseFloat(document.getElementById('kor_mileage').value) || 0;
+        
+        const brand = document.getElementById('kor_brand').value;
+        const model = document.getElementById('kor_model').value;
+        const manualName = document.getElementById('kor_manual_name').value.trim();
+
+        const wonVal = parseFloat(document.getElementById('kor_won_val').value) || 0;
+        const rate = parseFloat(document.getElementById('kor_rate').value) || 1350;
+
+        let carDisplayName = "ELVION AUTO";
+        if (manualName !== "") {
+            carDisplayName = manualName;
+        } else if (brand && model) {
+            carDisplayName = brand + " " + model;
+        }
+        document.getElementById('res_kor_title').innerText = carDisplayName;
+        document.getElementById('res_kor_vin_title').innerText = vin ? 'VIN: ' + vin : 'VIN: XXXXXXXXXXXXXXXXX';
+
+        const carUSD = rate > 0 ? (wonVal / rate) : 0;
+        const sellerComm = 300;
+        const docsFee = 250;
+        const shipKorea = korShipVal;
+
+        let baseShipGdansk = 2400;
+        if (body === 'crossover') baseShipGdansk = 2750;
+        else if (body === 'minivan') baseShipGdansk = 3800;
+
+        // Если выбрана Констанция - океан/доставка увеличивается на 200$
+        let shipGdansk = baseShipGdansk + (korPortVal === 'Constanta' ? 200 : 0);
+
+        // Названия в выгрузке и текстовая стрелка маршрута
+        const portName = korPortVal === 'Constanta' ? 'Констанція' : 'Гданськ';
+        if (korPortVal === 'Constanta') {
+            document.getElementById('lbl_kor_ocean').innerText = "Корея - Констанція:";
+            document.getElementById('lbl_kor_ukraine').innerText = "Констанція - Одеса:";
+        } else {
+            document.getElementById('lbl_kor_ocean').innerText = "Корея - Гданськ:";
+            document.getElementById('lbl_kor_ukraine').innerText = "Гданськ - Рівне:";
+        }
+        document.getElementById('kor_route_text').innerText = `Корея ➔ Порт ➔ Океан ➔ ${portName} ➔ Україна`;
+
+        const shipRivne = 950;
+        const broker = 700;
+        const inspect = korInspectVal;
+
+        const insurance = (carUSD + sellerComm + docsFee) * 0.01 + 200;
+        const swift = (carUSD + sellerComm + docsFee + shipKorea + shipGdansk + shipRivne + broker) * 0.01 + 200;
+
+        const p1 = carUSD + sellerComm + docsFee + shipKorea + shipGdansk + shipRivne + broker + insurance + swift + inspect;
+
+        let customsDisplay = "";
+        let customsVal = 0;
+        let isRateMissing = false;
+        let baseCustomsPrice = 0;
+
+        // Гибрид и газ рассчитываются по ставкам бензина
+        let calcFuelKey = (fuel === 'hybrid' || fuel === 'lpg') ? 'gasoline' : fuel;
+
+        if (manualName !== "") {
+            baseCustomsPrice = carUSD + 3000;
+        } else if (brand && model) {
+            if (koreaPassRates[brand] && koreaPassRates[brand][model] && koreaPassRates[brand][model][calcFuelKey] && koreaPassRates[brand][model][calcFuelKey][year]) {
+                baseCustomsPrice = koreaPassRates[brand][model][calcFuelKey][year];
+            } else {
+                isRateMissing = true;
+            }
+        } else {
+            baseCustomsPrice = carUSD + 3000;
+        }
+
+        if (isRateMissing) {
+            customsDisplay = "не має ставки для митниці";
+        } else {
+            let duty = baseCustomsPrice * 0.1;
+            let ageCoeff = 2026 - year - 1;
+            if (ageCoeff < 1) ageCoeff = 1;
+            if (ageCoeff > 15) ageCoeff = 15;
+
+            let baseRate = (calcFuelKey === 'gasoline') ? (engine <= 3000 ? 50 : 100) : (engine <= 3500 ? 75 : 150);
+            let excise = baseRate * (engine / 1000) * ageCoeff;
+            
+            let vat = (baseCustomsPrice + duty + (excise * 1.15)) * 0.2;
+            customsVal = vat + duty + (excise * 1.15) + 30;
+            customsDisplay = Math.round(customsVal).toLocaleString() + ' $';
+        }
+
+        const services = 500 - korDiscVal;
+        const p2 = (isRateMissing ? 0 : customsVal) + services;
+
+        document.getElementById('out_kor_car_val').innerText = Math.round(carUSD).toLocaleString() + ' $';
+        document.getElementById('out_kor_comm').innerText = sellerComm + ' $';
+        document.getElementById('out_kor_docs').innerText = docsFee + ' $';
+        document.getElementById('out_kor_ship').innerText = shipKorea + ' $';
+        document.getElementById('out_kor_gdansk').innerText = shipGdansk + ' $';
+        document.getElementById('out_kor_rivne').innerText = shipRivne + ' $';
+        document.getElementById('out_kor_broker').innerText = broker + ' $';
+        document.getElementById('out_kor_ins').innerText = Math.round(insurance) + ' $';
+        document.getElementById('out_kor_swift').innerText = Math.round(swift) + ' $';
+        document.getElementById('out_kor_inspect').innerText = inspect + ' $';
+        document.getElementById('out_kor_p1').innerText = Math.round(p1).toLocaleString() + ' $';
+
+        document.getElementById('out_kor_customs').innerText = customsDisplay;
+        document.getElementById('out_kor_services').innerText = services + ' $';
+        document.getElementById('out_kor_p2').innerText = Math.round(p2).toLocaleString() + ' $';
+
+        if (isRateMissing) {
+            document.getElementById('total_kor').innerText = 'Потребує розрахунку';
+        } else {
+            document.getElementById('total_kor').innerText = '$ ' + Math.round(p1 + p2).toLocaleString();
+        }
+
+        // Заполнение ТТХ Корея
+        let fuelText = "Бензин";
+        if (fuel === 'hybrid') fuelText = "Гібрид";
+        else if (fuel === 'lpg') fuelText = "Газ";
+        else if (fuel === 'diesel') fuelText = "Дизель";
+
+        document.getElementById('out_kor_spec_engine').innerText = (engine / 1000).toFixed(1) + " л";
+        document.getElementById('out_kor_spec_drivetrain').innerText = korDrivetrainVal;
+        document.getElementById('out_kor_spec_mileage').innerText = mileage.toLocaleString() + " км";
+        document.getElementById('out_kor_spec_fuel').innerText = fuelText;
+    }
+
+    window.onload = function() {
+        onAuctionChangeUSA();
+        calcKorea();
+    };
+</script>
+
+</body>
+</html>
