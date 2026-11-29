@@ -785,6 +785,7 @@
         }
 
         .ig-qr-frame {
+            position: relative;
             background: #ffffff;
             border: 1px solid #cdd6d4;
             border-radius: 8px;
@@ -797,10 +798,24 @@
             justify-content: center;
         }
 
-        .ig-qr-frame img {
+        .ig-qr-frame > img:first-child {
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .ig-qr-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30%;
+            height: 30%;
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 2px;
+            object-fit: contain;
+            box-sizing: border-box;
         }
 
         .ig-qr-name {
@@ -1455,7 +1470,8 @@
                             <div class="ig-qr-row">
                                 <div class="ig-qr-item">
                                     <div class="ig-qr-frame">
-                                        <img src="viber.png" alt="Viber" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Viber'">
+                                      <img src="viber.png" alt="Viber" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Viber'">
+                                        <img src="icon_viber.png" class="ig-qr-logo" alt="">
                                     </div>
                                     <span class="ig-qr-name">Viber</span>
                                     <span class="ig-qr-sub">Написати</span>
@@ -1463,6 +1479,7 @@
                                 <div class="ig-qr-item">
                                     <div class="ig-qr-frame">
                                         <img src="telegram.png" alt="Telegram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Telegram'">
+                                        <img src="icon_tg.png" class="ig-qr-logo" alt="">
                                     </div>
                                     <span class="ig-qr-name">Telegram</span>
                                     <span class="ig-qr-sub">Написати</span>
@@ -1470,6 +1487,7 @@
                                 <div class="ig-qr-item">
                                     <div class="ig-qr-frame">
                                         <img src="instagram.png" alt="Instagram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Instagram'">
+                                        <img src="icon_insta.png" class="ig-qr-logo" alt="">
                                     </div>
                                     <span class="ig-qr-name">Instagram</span>
                                     <span class="ig-qr-sub">Переглянути</span>
@@ -2043,6 +2061,7 @@
                                 <div class="ig-qr-item">
                                     <div class="ig-qr-frame">
                                         <img src="viber.png" alt="Viber" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Viber'">
+                                        <img src="icon_viber.png" class="ig-qr-logo" alt="">
                                     </div>
                                     <span class="ig-qr-name">Viber</span>
                                     <span class="ig-qr-sub">Написати</span>
@@ -2050,6 +2069,7 @@
                                 <div class="ig-qr-item">
                                     <div class="ig-qr-frame">
                                         <img src="telegram.png" alt="Telegram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Telegram'">
+                                        <img src="icon_tg.png" class="ig-qr-logo" alt="">
                                     </div>
                                     <span class="ig-qr-name">Telegram</span>
                                     <span class="ig-qr-sub">Написати</span>
@@ -2057,6 +2077,7 @@
                                 <div class="ig-qr-item">
                                     <div class="ig-qr-frame">
                                         <img src="instagram.png" alt="Instagram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Instagram'">
+                                        <img src="icon_insta.png" class="ig-qr-logo" alt="">
                                     </div>
                                     <span class="ig-qr-name">Instagram</span>
                                     <span class="ig-qr-sub">Переглянути</span>
