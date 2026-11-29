@@ -3,293 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELVION - Автокалькулятор 2.0 (США + Корея)</title>
+    <title>ELVION - Автокалькулятор 3.0 (США + Корея)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
-            --dark-bg: #1a1a1a;
-            --accent-blue: #00bcd4;
-            --text-white: #ffffff;
-            --input-bg: #2d2d2d;
-            --border-color: #333;
-            --readonly-blue: rgba(0, 188, 212, 0.15);
-            --readonly-red: rgba(244, 67, 54, 0.15);
-            --green-highlight: #4caf50;
+            --dark-bg: #141618;
+            --accent-teal: #179c97;
+            --accent-cyan: #21c4be;
+            --text-dark: #151b1e;
+            --text-muted: #5f6c72;
+            --input-bg: #25282c;
+            --border-color: #33383d;
         }
 
         body, html {
             margin: 0;
             padding: 0;
             min-height: 100vh;
-            font-family: 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
             background-color: var(--dark-bg);
-            color: var(--text-white);
+            color: #ffffff;
         }
 
         .main-container {
-            max-width: 98%; width: 98%; box-sizing: border-box;
+            max-width: 1650px;
+            width: 98%;
+            box-sizing: border-box;
             margin: 0 auto;
             padding: 20px;
         }
 
         .country-section {
-            background: #222222;
+            background: #1c1f23;
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 30px;
+            border-radius: 14px;
+            padding: 25px;
             margin-bottom: 40px;
         }
 
         .country-title {
-            color: var(--accent-blue);
+            color: var(--accent-cyan);
             text-transform: uppercase;
             letter-spacing: 2px;
-            font-size: 24px;
+            font-size: 22px;
             margin-top: 0;
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--accent-blue);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent-teal);
             padding-bottom: 10px;
         }
 
         .calculator-grid {
             display: flex;
-            gap: 20px;
-            flex-wrap: nowrap;
+            gap: 24px;
+            align-items: flex-start;
             width: 100%;
             box-sizing: border-box;
         }
 
+        /* ================= ПАНЕЛЬ ВВОДА ================= */
         .panel-inputs {
-            flex: 0 0 30%;
-            width: 30%;
-            min-width: 0;
+            flex: 0 0 32%;
+            width: 32%;
+            min-width: 340px;
             box-sizing: border-box;
-        }
-
-        .panel-outputs-container {
-            flex: 0 0 70%;
-            width: 70%;
-            min-width: 0;
-            box-sizing: border-box;
-            background: #282828;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 15px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .header-stripe {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(0, 188, 212, 0.1);
-            border: 1px solid var(--accent-blue);
-            border-radius: 8px;
-            padding: 12px 20px;
-        }
-
-        .header-stripe-left {
-            font-size: 20px;
-            font-weight: bold;
-            color: var(--accent-blue);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .header-stripe-center {
-            font-size: 16px;
-            font-weight: 600;
-            color: #fff;
-            letter-spacing: 0.5px;
-        }
-
-        .header-stripe-right {
-            text-align: right;
-            font-size: 13px;
-            color: #ccc;
-        }
-
-        .header-stripe-right .mgr-phone {
-            font-size: 14px;
-            font-weight: bold;
-            color: var(--accent-blue);
-            margin-bottom: 2px;
-        }
-
-        .outputs-two-columns {
-            display: flex;
-            gap: 20px;
-            width: 100%;
-        }
-
-        .output-col-left, .output-col-right {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .route-arrows-box {
-            margin-top: 15px;
-            padding: 12px;
-            background: rgba(0, 188, 212, 0.05);
-            border: 1px dashed var(--accent-blue);
-            border-radius: 8px;
-            text-align: center;
-            font-size: 13px;
-            font-weight: bold;
-            color: var(--accent-blue);
-            line-height: 1.6;
-        }
-
-        .photo-preview-box {
-            margin-top: 10px;
-            border: none;
-            border-radius: 8px;
-            min-height: 180px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: #1e1e1e;
-            position: relative;
-            overflow: hidden;
-            outline: none;
-            cursor: pointer;
-            padding: 0;
-            text-align: center;
-        }
-
-        .photo-preview-box:focus {
-            box-shadow: 0 0 0 2px var(--accent-blue);
-        }
-
-        .photo-preview-box img {
-            max-width: 100%;
-            max-height: 220px;
-            object-fit: contain;
-            border-radius: 6px;
-            border: none;
-            display: block;
-        }
-
-        .car-card-header {
-            text-align: center;
-            margin-top: 10px;
-            padding: 8px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 6px;
-        }
-
-        .car-card-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: var(--accent-blue);
-            text-transform: uppercase;
-        }
-
-        .car-card-vin {
-            font-size: 13px;
-            color: #aaa;
-            letter-spacing: 1px;
-            margin-top: 3px;
-        }
-
-        .tech-specs-box {
-            margin-top: 10px;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            border: 1px solid #444;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            font-size: 13px;
-        }
-
-        .tech-spec-item {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tech-spec-label {
-            color: #888;
-            font-size: 11px;
-            text-transform: uppercase;
-        }
-
-        .tech-spec-value {
-            font-weight: bold;
-            color: #fff;
-            margin-top: 2px;
-        }
-
-        .qr-codes-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .qr-card {
-            flex: 1;
-            background: #1e1e1e;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .qr-card img {
-            width: 100%;
-            max-width: 90px;
-            aspect-ratio: 1 / 1;
-            object-fit: contain;
-            border-radius: 4px;
-            background: #fff;
-            padding: 4px;
-        }
-
-        .qr-card-label {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--accent-blue);
-            margin-top: 6px;
-        }
-
-        .shipping-disclaimer {
-            margin-top: 12px;
-            font-size: 11px;
-            color: #aaa;
-            line-height: 1.4;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid #333;
-            border-radius: 6px;
-            padding: 10px;
-            text-align: justify;
+            background: #22262b;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #2f343a;
         }
 
         .input-row-flex {
             display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 11px;
             align-items: center;
         }
 
         .input-field-group {
             flex: 1;
+            min-width: 0;
         }
 
         label {
             display: block;
             margin-bottom: 4px;
-            font-size: 13px;
-            color: #bbb;
+            font-size: 12px;
+            color: #aeb7be;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -297,41 +96,41 @@
 
         input, select {
             width: 100%;
-            padding: 6px 8px;
+            padding: 7px 9px;
             font-size: 13px;
             background: var(--input-bg);
-            border: 1px solid #444;
-            border-radius: 5px;
+            border: 1px solid #3c4249;
+            border-radius: 6px;
             color: white;
             box-sizing: border-box;
         }
-        input:focus, select:focus { border-color: var(--accent-blue); outline: none; }
+        input:focus, select:focus { border-color: var(--accent-cyan); outline: none; }
 
         .car-select-container {
             display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 11px;
         }
         .car-box {
             flex: 1;
-            background: #282828;
-            border: 1px solid #444;
+            background: #1b1e22;
+            border: 1px solid #383e45;
             border-radius: 8px;
-            padding: 12px;
+            padding: 10px;
         }
         .car-box-title {
-            font-size: 12px;
-            color: var(--accent-blue);
-            margin-bottom: 8px;
+            font-size: 11px;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
             font-weight: bold;
             text-transform: uppercase;
         }
         .btn-reset {
             margin-top: 8px;
-            padding: 6px 10px;
+            padding: 5px 8px;
             background: #3a2222;
             border: 1px solid #ff5252;
-            color: #ff5252;
+            color: #ff7b7b;
             border-radius: 4px;
             font-size: 11px;
             cursor: pointer;
@@ -341,69 +140,742 @@
 
         .option-buttons {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
         .opt-btn {
             flex: 1;
-            padding: 6px 8px;
-            background: #2b2b2b;
-            border: 1px solid #444;
-            border-radius: 5px;
+            padding: 6px 6px;
+            background: #2a2e33;
+            border: 1px solid #3f464e;
+            border-radius: 6px;
             color: #ccc;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
         }
-        .opt-btn:hover { border-color: var(--accent-blue); color: #fff; }
+        .opt-btn:hover { border-color: var(--accent-cyan); color: #fff; }
         .opt-btn.active {
-            background: rgba(0, 188, 212, 0.2);
-            border-color: var(--accent-blue);
-            color: var(--accent-blue);
+            background: rgba(33, 196, 190, 0.18);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
         }
 
-        .res-item {
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
+        /* ================= ПАНЕЛЬ ВЫВОДА + КНОПКА JPEG ================= */
+        .output-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        .res-row-data {
+
+        .download-bar {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .btn-download-jpeg {
+            background: linear-gradient(135deg, #179c97, #21c4be);
+            color: #0b1617;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(33, 196, 190, 0.35);
+            transition: transform 0.15s, filter 0.15s;
+        }
+        .btn-download-jpeg:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+        .btn-download-jpeg:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* ================= ИНФОГРАФИКА (КАРТОЧКА ПРОСЧЁТА) ================= */
+        .infographic-card {
+            width: 100%;
+            max-width: 960px;
+            box-sizing: border-box;
+            background-color: #e4e7e6;
+            background-image: url('card_bg.jpg');
+            background-size: 100% auto;
+            background-position: top center;
+            background-repeat: no-repeat;
+            border-radius: 16px;
+            padding: 26px 28px 22px 28px;
+            color: var(--text-dark);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 1. ШАПКА */
+        .ig-header {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .ig-brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ig-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+        .ig-logo-main {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #ffffff;
+        }
+        .ig-logo-main span {
+            color: #21c4be;
+        }
+        .ig-logo-sub {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: #d0d7da;
+            margin-top: 3px;
+            padding-left: 6px;
+        }
+
+        .ig-header-tagline {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #dce2e5;
+            text-transform: uppercase;
+            line-height: 1.4;
+            border-left: 1px solid rgba(255,255,255,0.25);
+            padding-left: 18px;
+        }
+
+        .ig-manager-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .ig-phone-pill {
+            background: #f5f7f6;
+            color: #132224;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+
+        .ig-manager-name {
+            font-size: 11.5px;
+            color: #dce2e5;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* 2. ВЕРХНИЙ БЛОК: КАРТОЧКА АВТО + ФОТО */
+        .ig-hero-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .ig-car-info-card {
+            background: rgba(242, 244, 243, 0.96);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ig-car-year {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #546166;
+            text-transform: uppercase;
+        }
+
+        .ig-car-title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #0e1417;
+            line-height: 1.08;
+            margin: 3px 0 14px 0;
+            text-transform: uppercase;
+            word-break: break-word;
+        }
+
+        .ig-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px 8px;
+            border-top: 1px solid #d5dcdb;
+            padding-top: 12px;
+        }
+
+        .ig-spec-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .ig-spec-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            color: #178a85;
+        }
+
+        .ig-spec-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .ig-spec-lbl {
+            font-size: 9.5px;
+            color: #6b777c;
+            line-height: 1.1;
+        }
+
+        .ig-spec-val {
+            font-size: 12px;
+            font-weight: 800;
+            color: #11181c;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+
+        .ig-spec-vin {
+            font-size: 9.5px !important;
+            letter-spacing: 0.2px;
+        }
+
+        /* Блок вставки фото */
+        .ig-photo-box {
+            background: rgba(20, 24, 27, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            min-height: 215px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            outline: none;
+        }
+        .ig-photo-box:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .ig-photo-corners::before,
+        .ig-photo-corners::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: rgba(255, 255, 255, 0.35);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .ig-photo-corners::before {
+            top: 16px; left: 16px;
+            border-width: 2px 0 0 2px;
+            border-top-left-radius: 6px;
+        }
+        .ig-photo-corners::after {
+            bottom: 16px; right: 16px;
+            border-width: 0 2px 2px 0;
+            border-bottom-right-radius: 6px;
+        }
+
+        .ig-photo-placeholder {
+            text-align: center;
+            color: #9ba5aa;
             font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 15px;
         }
-        .res-label { color: #ccc; }
-        .res-value { font-weight: bold; color: #fff; }
+        .ig-photo-placeholder small {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: #778287;
+            margin-top: 4px;
+        }
 
-        .green-highlight-box {
-            border: 1px dashed var(--green-highlight);
-            background: rgba(76, 175, 80, 0.08);
-            padding: 4px 8px;
-            border-radius: 4px;
+        .ig-photo-box img {
+            width: 100%;
+            height: 100%;
+            max-height: 245px;
+            object-fit: cover;
+            display: block;
         }
-        .green-highlight-box .res-label { color: #a5d6a7; }
-        .green-highlight-box .res-value { 
-            font-weight: 900; 
-            text-decoration: underline; 
-            color: #66bb6a;
+
+        /* 3. ПОЛОСА МАРШРУТА */
+        .ig-route-banner {
+            background-color: #162225;
+            background-image: url('route_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(33, 196, 190, 0.25);
+        }
+
+        .ig-route-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .ig-route-icon {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 6px;
+            color: #21c4be;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ig-route-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .ig-route-sub {
+            font-size: 10px;
+            color: #b4c2c6;
+            margin-top: 2px;
+        }
+
+        .ig-route-arrow {
+            color: #21c4be;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 0 4px;
+            margin-top: -14px;
+        }
+
+        /* 4. ЦЕНТРАЛЬНЫЙ БЛОК РАСЧЁТОВ (01 и 02) */
+        .ig-calc-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .ig-table-card {
+            background: #f5f7f6;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid #d7dedc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ig-table-head {
+            background: #141c1f;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-right: 16px;
+            height: 42px;
+        }
+
+        .ig-head-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 100%;
+        }
+
+        .ig-badge-num {
+            background: #179c97;
+            color: #ffffff;
             font-size: 15px;
+            font-weight: 900;
+            height: 100%;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .total-row {
-            margin-top: 15px;
-            padding: 14px;
-            background: rgba(0, 188, 212, 0.12);
-            border: 2px solid var(--accent-blue);
-            border-radius: 8px;
+        .ig-head-title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .ig-head-sum {
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .ig-rows-list {
+            padding: 8px 16px;
+            flex: 1;
+        }
+
+        .ig-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e6e4;
+        }
+        .ig-row:last-child {
+            border-bottom: none;
+        }
+
+        .ig-row-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ig-row-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: #839196;
+            width: 14px;
+        }
+
+        .ig-row-icon {
+            width: 22px;
+            height: 22px;
+            color: #178a85;
+            flex-shrink: 0;
+        }
+
+        .ig-row-titles {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ig-row-main {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #151c1f;
+            line-height: 1.2;
+        }
+
+        .ig-row-sub {
+            font-size: 10px;
+            color: #6f7c81;
+            margin-top: 1px;
+        }
+
+        .ig-row-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: #151c1f;
+            white-space: nowrap;
+        }
+
+        .ig-table-footer {
+            background: #e3e8e6;
+            padding: 11px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #cfd7d4;
+        }
+
+        .ig-footer-lbl {
+            font-size: 15px;
+            font-weight: 900;
+            color: #141c1f;
+            text-transform: uppercase;
+        }
+
+        .ig-footer-val {
+            font-size: 19px;
+            font-weight: 900;
+            color: #141c1f;
+        }
+
+        /* Правая колонка расчётов + Зелёный блок ИТОГО */
+        .ig-right-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ig-total-banner {
+            background: linear-gradient(135deg, #102a2c 0%, #154d4c 55%, #0e2426 100%);
+            border-radius: 14px;
+            padding: 20px 22px;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(16, 48, 49, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ig-total-caption {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #c2e5e3;
+            line-height: 1.35;
+        }
+
+        .ig-total-price {
+            font-size: 44px;
+            font-weight: 900;
+            color: #2ce3dc;
+            line-height: 1.05;
+            margin: 10px 0 16px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .ig-total-badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 12px;
+        }
+
+        .ig-t-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #e4f3f2;
+            line-height: 1.2;
+        }
+
+        .ig-t-badge svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: #2ce3dc;
+        }
+
+        /* 5. НИЖНИЙ БЛОК: УСЛУГИ, ОПЛАТА, QR */
+        .ig-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.15fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .ig-info-box {
+            background: #f5f7f6;
+            border-radius: 12px;
+            padding: 14px 16px;
+            border: 1px solid #d7dedc;
+        }
+
+        .ig-box-title {
+            font-size: 12.5px;
+            font-weight: 900;
+            color: #141c1f;
+            text-transform: uppercase;
+            margin-bottom: 11px;
+            letter-spacing: 0.3px;
+        }
+
+        .ig-check-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ig-check-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1f282c;
+        }
+
+        .ig-check-dot {
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: #178a85;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .ig-pay-badge {
+            width: 17px;
+            height: 17px;
+            border-radius: 4px;
+            background: #178a85;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .ig-qr-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .ig-qr-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
         }
-        .total-label { display: block; font-size: 11px; margin-bottom: 4px; color: #ccc; text-transform: uppercase; letter-spacing: 1px; }
-        .total-amount { font-size: 24px; font-weight: bold; color: var(--accent-blue); }
 
-        @media (max-width: 1000px) {
+        .ig-qr-frame {
+            background: #ffffff;
+            border: 1px solid #cdd6d4;
+            border-radius: 8px;
+            padding: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ig-qr-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .ig-qr-name {
+            font-size: 11px;
+            font-weight: 800;
+            color: #141c1f;
+            margin-top: 6px;
+        }
+
+        .ig-qr-sub {
+            font-size: 9.5px;
+            color: #6b777c;
+        }
+
+        .ig-disclaimer-note {
+            font-size: 9.5px;
+            color: #616d72;
+            line-height: 1.35;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #cfd6d4;
+        }
+
+        /* 6. ПОДВАЛ ИНФОГРАФИКИ */
+        .ig-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #c8d0ce;
+        }
+
+        .ig-footer-logo .ig-logo-main {
+            color: #10171a;
+            font-size: 21px;
+        }
+        .ig-footer-logo .ig-logo-sub {
+            color: #4b575c;
+            font-size: 8.5px;
+            letter-spacing: 6px;
+        }
+
+        .ig-footer-mid {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: #4e5b60;
+            text-transform: uppercase;
+        }
+
+        .ig-footer-right {
+            text-align: right;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #4e5b60;
+            text-transform: uppercase;
+            line-height: 1.35;
+        }
+
+        @media (max-width: 1150px) {
             .calculator-grid { flex-direction: column; }
-            .panel-inputs, .panel-outputs-container { min-width: 100%; width: 100%; flex: 1 0 100%; }
-            .outputs-two-columns { flex-direction: column; }
-            .car-select-container { flex-direction: column; }
+            .panel-inputs { width: 100%; flex: 1 0 auto; }
+            .output-wrapper { width: 100%; }
+        }
+
+        @media (max-width: 820px) {
+            .ig-hero-row, .ig-calc-grid, .ig-bottom-grid { grid-template-columns: 1fr; }
+            .ig-route-banner { flex-wrap: wrap; gap: 10px; }
+            .ig-route-arrow { display: none; }
         }
     </style>
 </head>
@@ -413,14 +885,14 @@
 
     <!-- ================= РАЗДЕЛ: США ================= -->
     <div class="country-section">
-        <h1 class="country-title">США</h1>
+        <h1 class="country-title">США — Калькулятор ELVION</h1>
         <div class="calculator-grid">
-            <!-- ПОЛЕ ВВОДА (30%) -->
+            <!-- ЛЕВАЯ ПАНЕЛЬ ВВОДА -->
             <div class="panel-inputs">
                 <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>1. Назва авто</label>
-                        <input type="text" id="usa_name" placeholder="Наприклад: Ford Mustang" oninput="calcUSA()">
+                        <input type="text" id="usa_name" placeholder="Наприклад: BMW X7 xDrive40i" oninput="calcUSA()">
                     </div>
                     <div class="input-field-group">
                         <label>1.1 VIN</label>
@@ -429,6 +901,10 @@
                 </div>
 
                 <div class="input-row-flex">
+                    <div class="input-field-group">
+                        <label>1.2 Комплектація</label>
+                        <input type="text" id="usa_trim" value="Базова" placeholder="Наприклад: M Sport / Limited" oninput="calcUSA()">
+                    </div>
                     <div class="input-field-group">
                         <label>2. Ставка на торги ($)</label>
                         <input type="number" id="usa_bid" value="0" oninput="calcUSA()">
@@ -443,9 +919,6 @@
                             <option value="IAAI">IAAI</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>4. Локація (Штат / Місто)</label>
                         <input type="text" id="usa_location" list="usa_locations_list" placeholder="Оберіть локацію..." onchange="calcUSA()" oninput="calcUSA()">
@@ -453,8 +926,7 @@
                     </div>
                 </div>
 
-                <!-- 1) Порт назначения -->
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 11px;">
                     <label>Порт призначення:</label>
                     <div class="option-buttons">
                         <button type="button" class="opt-btn btn-usa-port active" onclick="setUsaPort('Gdansk', this)">Гданськ</button>
@@ -472,11 +944,8 @@
                             <option value="moto">Мотоцикл</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="input-row-flex">
                     <div class="input-field-group">
-                        <label>6. Тип топлива</label>
+                        <label>6. Тип палива</label>
                         <select id="usa_fuel_type" onchange="onFuelChangeUSA()">
                             <option value="gasoline">Бензин</option>
                             <option value="hybrid">Гібрид</option>
@@ -489,28 +958,23 @@
                 <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>7. Рік виробництва</label>
-                        <input type="number" id="usa_year" value="2020" oninput="calcUSA()">
+                        <input type="number" id="usa_year" value="2021" oninput="calcUSA()">
                     </div>
-                </div>
-
-                <div class="input-row-flex">
                     <div class="input-field-group">
                         <label id="usa_engine_label">8. Об'єм двигуна (см³)</label>
-                        <input type="number" id="usa_engine_val" value="2000" oninput="calcUSA()">
+                        <input type="number" id="usa_engine_val" value="3000" oninput="calcUSA()">
                     </div>
                 </div>
 
-                <!-- 2) Привод -->
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 11px;">
                     <label>Привід:</label>
                     <div class="option-buttons">
-                        <button type="button" class="opt-btn btn-usa-drivetrain active" onclick="setUsaDrivetrain('Повний привід', this)">Повний привід</button>
-                        <button type="button" class="opt-btn btn-usa-drivetrain" onclick="setUsaDrivetrain('Передній привід', this)">Передній привід</button>
-                        <button type="button" class="opt-btn btn-usa-drivetrain" onclick="setUsaDrivetrain('Задній привід', this)">Задній привід</button>
+                        <button type="button" class="opt-btn btn-usa-drivetrain active" onclick="setUsaDrivetrain('Повний (AWD)', this)">Повний (AWD)</button>
+                        <button type="button" class="opt-btn btn-usa-drivetrain" onclick="setUsaDrivetrain('Передній (FWD)', this)">Передній</button>
+                        <button type="button" class="opt-btn btn-usa-drivetrain" onclick="setUsaDrivetrain('Задній (RWD)', this)">Задній</button>
                     </div>
                 </div>
 
-                <!-- 3) Пробег и единицы -->
                 <div class="input-row-flex">
                     <div class="input-field-group" style="flex: 1.2;">
                         <label>Пробіг авто</label>
@@ -519,32 +983,27 @@
                     <div class="input-field-group" style="flex: 1;">
                         <label>Одиниці</label>
                         <div class="option-buttons">
-                            <button type="button" class="opt-btn btn-usa-unit active" onclick="setUsaUnit('милі', this)">милі</button>
+                            <button type="button" class="opt-btn btn-usa-unit active" onclick="setUsaUnit('mi', this)">милі (mi)</button>
                             <button type="button" class="opt-btn btn-usa-unit" onclick="setUsaUnit('км', this)">км</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 5) Персональный менеджер -->
                 <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>Ваш персональний менеджер</label>
-                        <input type="text" id="usa_manager_name" placeholder="Ім'я менеджера" oninput="calcUSA()">
+                        <input type="text" id="usa_manager_name" placeholder="Олексій" oninput="calcUSA()">
                     </div>
-                </div>
-
-                <!-- 6) Номер телефона -->
-                <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>Номер телефона</label>
-                        <input type="text" id="usa_manager_phone" placeholder="+380..." oninput="calcUSA()">
+                        <input type="text" id="usa_manager_phone" placeholder="+38 096 077 29 65" oninput="calcUSA()">
                     </div>
                 </div>
 
                 <div class="input-row-flex">
                     <div class="input-field-group" style="flex: 1.5;">
-                        <label>9. Доп. затраты (Название)</label>
-                        <input type="text" id="usa_extra_title" placeholder="наприклад: Підготовка документів" oninput="calcUSA()">
+                        <label>9. Сертифікація / доп. витрати</label>
+                        <input type="text" id="usa_extra_title" placeholder="За потреби" oninput="calcUSA()">
                     </div>
                     <div class="input-field-group" style="flex: 1;">
                         <label>Сума ($)</label>
@@ -552,112 +1011,434 @@
                     </div>
                 </div>
 
-                <div style="margin-top: 15px;">
+                <div style="margin-top: 10px;">
                     <label>Знижка на послуги компанії:</label>
                     <div class="option-buttons">
                         <button type="button" class="opt-btn active" onclick="setDiscountUSA(0, this)">без знижки</button>
-                        <button type="button" class="opt-btn" onclick="setDiscountUSA(100, this)">знижка 100</button>
-                        <button type="button" class="opt-btn" onclick="setDiscountUSA(200, this)">знижка 200</button>
-                        <button type="button" class="opt-btn" onclick="setDiscountUSA(300, this)">знижка 300</button>
+                        <button type="button" class="opt-btn" onclick="setDiscountUSA(100, this)">100 $</button>
+                        <button type="button" class="opt-btn" onclick="setDiscountUSA(200, this)">200 $</button>
+                        <button type="button" class="opt-btn" onclick="setDiscountUSA(300, this)">300 $</button>
                     </div>
                 </div>
             </div>
 
-            <!-- ЗОНА ВЫВОДА (70%) -->
-            <div class="panel-outputs-container">
-                <!-- Заглавная полоса -->
-                <div class="header-stripe">
-                    <div class="header-stripe-left">Elvion Auto</div>
-                    <div class="header-stripe-center">Прорахунок вартості авто</div>
-                    <div class="header-stripe-right">
-                        <div class="mgr-phone" id="out_usa_mgr_phone">+380XXXXXXXXX</div>
-                        <div id="out_usa_mgr_name">Ваш персональний менеджер ...</div>
-                    </div>
+            <!-- ПРАВАЯ ЗОНА ВЫВОДА (ИНФОГРАФИКА США) -->
+            <div class="output-wrapper">
+                <div class="download-bar">
+                    <button type="button" class="btn-download-jpeg" id="btn_dl_usa" onclick="exportCardJPEG('usa_infographic_card', 'btn_dl_usa', 'USA')">
+                        📥 Завантажити прорахунок (JPEG)
+                    </button>
                 </div>
 
-                <!-- Две вертикальные колонки -->
-                <div class="outputs-two-columns">
-                    <!-- ЛЕВАЯ КОЛОНКА (Первый платеж + стрелки) -->
-                    <div class="output-col-left">
-                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Перший платіж:</span> <span id="out_usa_p1">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Вартість авто:</span> <span id="out_usa_car_val">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Аукціонний збір:</span> <span id="out_usa_auc">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Доставка по США:</span> <span id="out_usa_ship">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_usa_ocean">США - Гданськ:</span> <span id="out_usa_gdansk">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_usa_ukraine">Гданськ - Рівне:</span> <span id="out_usa_rivne">950 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Брокер/Експедитор:</span> <span id="out_usa_broker">700 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Страхування:</span> <span id="out_usa_ins">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Комісія за SWIFT переказ:</span> <span id="out_usa_swift">0 $</span></div></div>
-                        <div class="res-item" id="row_out_usa_extra" style="display: none;"><div class="res-row-data"><span class="res-label" id="out_usa_extra_title">Доп. затраты:</span> <span class="res-value" id="out_usa_extra_val">0 $</span></div></div>
-
-                        <!-- Стрелочки маршрута -->
-                        <div class="route-arrows-box" id="usa_route_text">
-                            Аукціон США ➔ Порт ➔ Океан ➔ Гданськ ➔ Україна
-                        </div>
-
-                        <!-- QR-коды -->
-                        <div class="qr-codes-container">
-                            <div class="qr-card">
-                                <img src="viber.png" alt="Viber QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Viber'">
-                                <span class="qr-card-label">Viber</span>
+                <div class="infographic-card" id="usa_infographic_card">
+                    <!-- 1. ШАПКА -->
+                    <div class="ig-header">
+                        <div class="ig-brand-wrap">
+                            <div class="ig-logo">
+                                <div class="ig-logo-main"><span>EL</span>VION</div>
+                                <div class="ig-logo-sub">AUTO</div>
                             </div>
-                            <div class="qr-card">
-                                <img src="telegram.png" alt="Telegram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Telegram'">
-                                <span class="qr-card-label">Telegram</span>
-                            </div>
-                            <div class="qr-card">
-                                <img src="instagram.png" alt="Instagram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Instagram'">
-                                <span class="qr-card-label">Instagram</span>
+                            <div class="ig-header-tagline">
+                                АВТО З США ТА КОРЕЇ<br>ПІД КЛЮЧ
                             </div>
                         </div>
 
-                        <!-- Текст о доставке -->
-                        <div class="shipping-disclaimer">
-                            Доставка по Україні оплачується окремо. Вартість залежить від міста доставки та буде розраховано в день прибуття автомобіля на митну територію України згідно з тарифом перевізника
+                        <div class="ig-manager-block">
+                            <div class="ig-phone-pill">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#178a85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span id="out_usa_mgr_phone">+380XXXXXXXXX</span>
+                            </div>
+                            <div class="ig-manager-name" id="out_usa_mgr_name">Ваш менеджер ...</div>
                         </div>
                     </div>
 
-                    <!-- ПРАВАЯ КОЛОНКА (Второй платеж + фото + карточка авто + ТТХ) -->
-                    <div class="output-col-right">
-                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Другий платіж:</span> <span id="out_usa_p2">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Митні платежі:</span> <span id="out_usa_customs">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Послуги компанії:</span> <span id="out_usa_services">500 $</span></div></div>
+                    <!-- 2. КАРТОЧКА АВТО + ФОТО -->
+                    <div class="ig-hero-row">
+                        <div class="ig-car-info-card">
+                            <div>
+                                <div class="ig-car-year" id="res_usa_year_lbl">2021 РІК</div>
+                                <div class="ig-car-title" id="res_usa_title">ELVION AUTO</div>
+                            </div>
 
-                        <div class="total-row" style="margin-top: 10px; margin-bottom: 10px;"><span class="total-label">Вартість авто з розмитненням:</span><span class="total-amount" id="total_usa">$ 0</span></div>
+                            <div class="ig-specs-grid">
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M12 17v3M8 20h8"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Двигун</span>
+                                        <span class="ig-spec-val" id="out_usa_spec_engine">3.0 л</span>
+                                    </div>
+                                </div>
 
-                        <!-- Карточка названия и VIN -->
-                        <div class="car-card-header">
-                            <div class="car-card-title" id="res_usa_title">ELVION AUTO</div>
-                            <div class="car-card-vin" id="res_usa_vin_title">VIN: XXXXXXXXXXXXXXXXX</div>
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M3 10h12M15 11h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0V9l-3-3"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Тип палива</span>
+                                        <span class="ig-spec-val" id="out_usa_spec_fuel">Бензин</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="4" height="6" rx="1"/><rect x="16" y="3" width="4" height="6" rx="1"/><rect x="4" y="15" width="4" height="6" rx="1"/><rect x="16" y="15" width="4" height="6" rx="1"/><path d="M8 6h8M8 18h8M12 6v12"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Привід</span>
+                                        <span class="ig-spec-val" id="out_usa_spec_drivetrain">Повний (AWD)</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4M7 15h10"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Пробіг</span>
+                                        <span class="ig-spec-val" id="out_usa_spec_mileage">50,000 mi</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 2.4 3.4-.4.4 3.4L20.6 10l-2.4 2.4.4 3.4-3.4.4L12 18.6l-2.4-2.4-3.4.4-.4-3.4L3.4 10l2.4-2.4-.4-3.4 3.4.4L12 2z"/><path d="M9 10l2 2 4-4"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Комплектація</span>
+                                        <span class="ig-spec-val" id="out_usa_spec_trim">Базова</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><text x="5" y="15" font-size="7" font-weight="bold" fill="currentColor" stroke="none">VIN</text></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">VIN</span>
+                                        <span class="ig-spec-val ig-spec-vin" id="res_usa_vin_title">XXXXXXXXXXXXXXXXX</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Блок с фото (вставка Ctrl+V) -->
-                        <div class="photo-preview-box" id="usa_photo_container" tabindex="0" title="Клацніть сюди та натисніть Ctrl+V щоб вставити фото з буфера">
-                            <div id="usa_photo_placeholder" style="color: #888; font-size: 12px; padding: 10px;">
-                                📷 Натисніть сюди та вставте фото з буфера (Ctrl+V)
+                        <!-- Фото авто -->
+                        <div class="ig-photo-box ig-photo-corners" id="usa_photo_container" tabindex="0" title="Клацніть сюди та натисніть Ctrl+V щоб вставити фото">
+                            <div class="ig-photo-placeholder" id="usa_photo_placeholder">
+                                ТУТ БУДЕ ФОТО АВТО
+                                <small>Натисніть сюди та вставте фото (Ctrl+V)</small>
                             </div>
                             <img id="usa_photo_img" src="" alt="Фото авто" style="display: none;">
                         </div>
+                    </div>
 
-                        <!-- Технические характеристики -->
-                        <div class="tech-specs-box">
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Двигун</span>
-                                <span class="tech-spec-value" id="out_usa_spec_engine">2.0 л</span>
+                    <!-- 3. ПОЛОСА МАРШРУТА -->
+                    <div class="ig-route-banner">
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/><path d="M4 14h28M4 22h28M18 2v32" stroke="#dc2626" stroke-width="3"/><circle cx="18" cy="18" r="7" fill="#1e3a8a"/></svg>
                             </div>
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Привід</span>
-                                <span class="tech-spec-value" id="out_usa_spec_drivetrain">Повний привід</span>
+                            <div class="ig-route-title">США</div>
+                            <div class="ig-route-sub">Покупка на аукціоні</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 13l-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>
                             </div>
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Пробіг</span>
-                                <span class="tech-spec-value" id="out_usa_spec_mileage">50 000 милі</span>
+                            <div class="ig-route-title">Порт відправлення</div>
+                            <div class="ig-route-sub">15–20 днів</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
                             </div>
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Тип пального</span>
-                                <span class="tech-spec-value" id="out_usa_spec_fuel">Бензин</span>
+                            <div class="ig-route-title">Доставка океаном</div>
+                            <div class="ig-route-sub">25–35 днів</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+                            </div>
+                            <div class="ig-route-title" id="usa_route_port_name">Гданськ</div>
+                            <div class="ig-route-sub">Розмитнення</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                            </div>
+                            <div class="ig-route-title">Доставка в Україну</div>
+                            <div class="ig-route-sub">7–10 днів</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#ffd500" stroke="#fff" stroke-width="1.5"/><path d="M2 18A16 16 0 0 1 34 18Z" fill="#005bbb"/></svg>
+                            </div>
+                            <div class="ig-route-title">Україна</div>
+                            <div class="ig-route-sub">Ваше авто</div>
+                        </div>
+                    </div>
+
+                    <!-- 4. ЦЕНТРАЛЬНЫЕ ТАБЛИЦЫ (01 + 02 + ИТОГО) -->
+                    <div class="ig-calc-grid">
+                        <!-- ЛЕВАЯ ТАБЛИЦА 01 -->
+                        <div class="ig-table-card">
+                            <div class="ig-table-head">
+                                <div class="ig-head-left">
+                                    <span class="ig-badge-num">01</span>
+                                    <span class="ig-head-title">ВАРТІСТЬ АВТО В США</span>
+                                </div>
+                                <span class="ig-head-sum" id="out_usa_p1_top">0 $</span>
+                            </div>
+
+                            <div class="ig-rows-list">
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">1</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Вартість авто на аукціоні</span>
+                                            <span class="ig-row-sub">Актуальна ціна за лот</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_car_val">0 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">2</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l6-6"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Аукціонний збір</span>
+                                            <span class="ig-row-sub">Комісія аукціону</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_auc">0 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">3</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Доставка по США</span>
+                                            <span class="ig-row-sub">До порту відправлення</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_ship">0 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">4</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main" id="lbl_usa_ocean">США – Гданськ (доставка)</span>
+                                            <span class="ig-row-sub">Морське перевезення</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_gdansk">0 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">5</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main" id="lbl_usa_ukraine">Гданськ – Рівне (доставка)</span>
+                                            <span class="ig-row-sub">Автовоз по Україні</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_rivne">950 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">6</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polygon points="12 11 13.2 13.5 16 13.8 14 15.7 14.5 18.5 12 17.1 9.5 18.5 10 15.7 8 13.8 10.8 13.5 12 11"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Брокер / Експедитор</span>
+                                            <span class="ig-row-sub">Супровід і оформлення</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_broker">700 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">7</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Страхування</span>
+                                            <span class="ig-row-sub">На весь період доставки</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_ins">0 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">8</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Комісія за SWIFT переказ</span>
+                                            <span class="ig-row-sub">Банківські витрати</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_usa_swift">0 $</span>
+                                </div>
+                            </div>
+
+                            <div class="ig-table-footer">
+                                <span class="ig-footer-lbl">РАЗОМ</span>
+                                <span class="ig-footer-val" id="out_usa_p1">0 $</span>
                             </div>
                         </div>
+
+                        <!-- ПРАВАЯ КОЛОНКА: ТАБЛИЦА 02 + ИТОГО -->
+                        <div class="ig-right-stack">
+                            <div class="ig-table-card">
+                                <div class="ig-table-head">
+                                    <div class="ig-head-left">
+                                        <span class="ig-badge-num">02</span>
+                                        <span class="ig-head-title">МИТНІ ПЛАТЕЖІ ТА ПОСЛУГИ</span>
+                                    </div>
+                                    <span class="ig-head-sum" id="out_usa_p2">0 $</span>
+                                </div>
+
+                                <div class="ig-rows-list">
+                                    <div class="ig-row">
+                                        <div class="ig-row-left">
+                                            <span class="ig-row-num">1</span>
+                                            <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                                            <div class="ig-row-titles">
+                                                <span class="ig-row-main">Розмитнення (мито, акциз, ПДВ)</span>
+                                                <span class="ig-row-sub">Обов'язкові державні платежі</span>
+                                            </div>
+                                        </div>
+                                        <span class="ig-row-val" id="out_usa_customs">0 $</span>
+                                    </div>
+
+                                    <div class="ig-row">
+                                        <div class="ig-row-left">
+                                            <span class="ig-row-num">2</span>
+                                            <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                                            <div class="ig-row-titles">
+                                                <span class="ig-row-main">Послуги компанії</span>
+                                                <span class="ig-row-sub">Підбір, супровід, логістика, оформлення</span>
+                                            </div>
+                                        </div>
+                                        <span class="ig-row-val" id="out_usa_services">500 $</span>
+                                    </div>
+
+                                    <div class="ig-row">
+                                        <div class="ig-row-left">
+                                            <span class="ig-row-num">3</span>
+                                            <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                            <div class="ig-row-titles">
+                                                <span class="ig-row-main" id="out_usa_extra_title">Сертифікація та інші витрати</span>
+                                                <span class="ig-row-sub">За потреби</span>
+                                            </div>
+                                        </div>
+                                        <span class="ig-row-val" id="out_usa_extra_val">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ИТОГОВЫЙ БАННЕР -->
+                            <div class="ig-total-banner">
+                                <div>
+                                    <div class="ig-total-caption">ЗАГАЛЬНА ВАРТІСТЬ АВТО<br>З ДОСТАВКОЮ ТА РОЗМИТНЕННЯМ</div>
+                                    <div class="ig-total-price" id="total_usa">0 $</div>
+                                </div>
+
+                                <div class="ig-total-badges">
+                                    <div class="ig-t-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                                        <span>Без прихованих платежів</span>
+                                    </div>
+                                    <div class="ig-t-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+                                        <span>Повний супровід</span>
+                                    </div>
+                                    <div class="ig-t-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>Прозорий розрахунок</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. НИЖНИЙ БЛОК: УСЛУГИ + ОПЛАТА + QR -->
+                    <div class="ig-bottom-grid">
+                        <div class="ig-info-box">
+                            <div class="ig-box-title">ЩО ВХОДИТЬ У НАШУ РОБОТУ?</div>
+                            <ul class="ig-check-list">
+                                <li><span class="ig-check-dot">✓</span> Підбір авто під ваш запит</li>
+                                <li><span class="ig-check-dot">✓</span> Перевірка історії та стану</li>
+                                <li><span class="ig-check-dot">✓</span> Участь у торгах</li>
+                                <li><span class="ig-check-dot">✓</span> Повний супровід на всіх етапах</li>
+                                <li><span class="ig-check-dot">✓</span> Доставка та розмитнення</li>
+                                <li><span class="ig-check-dot">✓</span> Оформлення документів</li>
+                                <li><span class="ig-check-dot">✓</span> Консультація та підтримка 24/7</li>
+                            </ul>
+                        </div>
+
+                        <div class="ig-info-box">
+                            <div class="ig-box-title">ВАРІАНТИ ОПЛАТИ</div>
+                            <ul class="ig-check-list">
+                                <li><span class="ig-pay-badge">₴</span> Готівкою в офісі у Львові</li>
+                                <li><span class="ig-pay-badge">💳</span> Карткою</li>
+                                <li><span class="ig-pay-badge">₿</span> Криптовалютою (USDT)</li>
+                                <li><span class="ig-pay-badge">🏛</span> На офіційний ФОП рахунок</li>
+                                <li><span class="ig-pay-badge">🌐</span> Міжнародний переказ</li>
+                                <li><span class="ig-pay-badge">📄</span> Офіційний інвойс рахунок</li>
+                            </ul>
+                        </div>
+
+                        <div class="ig-info-box">
+                            <div class="ig-box-title">ЗВ'ЯЗАТИСЬ З НАМИ</div>
+                            <div class="ig-qr-row">
+                                <div class="ig-qr-item">
+                                    <div class="ig-qr-frame">
+                                        <img src="viber.png" alt="Viber" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Viber'">
+                                    </div>
+                                    <span class="ig-qr-name">Viber</span>
+                                    <span class="ig-qr-sub">Написати</span>
+                                </div>
+                                <div class="ig-qr-item">
+                                    <div class="ig-qr-frame">
+                                        <img src="telegram.png" alt="Telegram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Telegram'">
+                                    </div>
+                                    <span class="ig-qr-name">Telegram</span>
+                                    <span class="ig-qr-sub">Написати</span>
+                                </div>
+                                <div class="ig-qr-item">
+                                    <div class="ig-qr-frame">
+                                        <img src="instagram.png" alt="Instagram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Instagram'">
+                                    </div>
+                                    <span class="ig-qr-name">Instagram</span>
+                                    <span class="ig-qr-sub">Переглянути</span>
+                                </div>
+                            </div>
+                            <div class="ig-disclaimer-note">
+                                * Доставка по Україні оплачується окремо згідно з тарифом перевізника в день прибуття авто на митну територію України.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. ПОДВАЛ -->
+                    <div class="ig-footer">
+                        <div class="ig-logo ig-footer-logo">
+                            <div class="ig-logo-main"><span>EL</span>VION</div>
+                            <div class="ig-logo-sub">AUTO</div>
+                        </div>
+                        <div class="ig-footer-mid">НАДІЙНО. ПРОЗОРО. ПІД КЛЮЧ.</div>
+                        <div class="ig-footer-right">АВТО З США ТА КОРЕЇ<br>ДЛЯ ТИХ, ХТО ЦІНУЄ СВІЙ ЧАС.</div>
                     </div>
                 </div>
             </div>
@@ -667,8 +1448,9 @@
 
     <!-- ================= РАЗДЕЛ: КОРЕЯ ================= -->
     <div class="country-section">
-        <h1 class="country-title">Корея</h1>
+        <h1 class="country-title">Корея — Калькулятор ELVION</h1>
         <div class="calculator-grid">
+            <!-- ЛЕВАЯ ПАНЕЛЬ ВВОДА КОРЕЯ -->
             <div class="panel-inputs">
                 <div class="input-row-flex">
                     <div class="input-field-group">
@@ -683,7 +1465,11 @@
 
                 <div class="input-row-flex">
                     <div class="input-field-group">
-                        <label>1.2 Тип пального</label>
+                        <label>1.2 Комплектація</label>
+                        <input type="text" id="kor_trim" value="Базова" placeholder="Наприклад: Prestige / Noblesse" oninput="calcKorea()">
+                    </div>
+                    <div class="input-field-group">
+                        <label>1.3 Тип пального</label>
                         <select id="kor_fuel" onchange="calcKorea()">
                             <option value="gasoline">Бензин</option>
                             <option value="hybrid">Гібрид</option>
@@ -691,6 +1477,9 @@
                             <option value="diesel">Дизель</option>
                         </select>
                     </div>
+                </div>
+
+                <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>2. Тип кузова</label>
                         <select id="kor_body" onchange="calcKorea()">
@@ -699,21 +1488,20 @@
                             <option value="minivan">Мінівен</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>2.2 Об'єм двигуна (см³)</label>
                         <input type="number" id="kor_engine" value="2000" oninput="calcKorea()">
                     </div>
+                </div>
+
+                <div class="input-row-flex">
                     <div class="input-field-group">
                         <label>Пробіг (км)</label>
                         <input type="number" id="kor_mileage" value="80000" oninput="calcKorea()">
                     </div>
                 </div>
 
-                <!-- Порт назначения Корея -->
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 11px;">
                     <label>Порт призначення:</label>
                     <div class="option-buttons">
                         <button type="button" class="opt-btn btn-kor-port active" onclick="setKorPort('Gdansk', this)">Гданськ</button>
@@ -721,13 +1509,12 @@
                     </div>
                 </div>
 
-                <!-- Привод Корея -->
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 11px;">
                     <label>Привід:</label>
                     <div class="option-buttons">
-                        <button type="button" class="opt-btn btn-kor-drivetrain active" onclick="setKorDrivetrain('Повний привід', this)">Повний привід</button>
-                        <button type="button" class="opt-btn btn-kor-drivetrain" onclick="setKorDrivetrain('Передній привід', this)">Передній привід</button>
-                        <button type="button" class="opt-btn btn-kor-drivetrain" onclick="setKorDrivetrain('Задній привід', this)">Задній привід</button>
+                        <button type="button" class="opt-btn btn-kor-drivetrain active" onclick="setKorDrivetrain('Повний (AWD)', this)">Повний (AWD)</button>
+                        <button type="button" class="opt-btn btn-kor-drivetrain" onclick="setKorDrivetrain('Передній (FWD)', this)">Передній</button>
+                        <button type="button" class="opt-btn btn-kor-drivetrain" onclick="setKorDrivetrain('Задній (RWD)', this)">Задній</button>
                     </div>
                 </div>
 
@@ -771,7 +1558,7 @@
                     </div>
                 </div>
 
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 11px;">
                     <label>6. Доставка по Кореї ($):</label>
                     <div class="option-buttons">
                         <button type="button" class="opt-btn btn-kor-ship active" onclick="setKorShip(200, this)">200</button>
@@ -780,7 +1567,7 @@
                     </div>
                 </div>
 
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 11px;">
                     <label>7. Огляд авто ($):</label>
                     <div class="option-buttons">
                         <button type="button" class="opt-btn btn-kor-inspect active" onclick="setKorInspect(200, this)">200</button>
@@ -792,103 +1579,430 @@
                     <label>8. Знижка на послуги компанії:</label>
                     <div class="option-buttons">
                         <button type="button" class="opt-btn btn-kor-disc active" onclick="setKorDiscount(0, this)">без знижки</button>
-                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(100, this)">100</button>
-                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(200, this)">200</button>
-                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(300, this)">300</button>
+                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(100, this)">100 $</button>
+                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(200, this)">200 $</button>
+                        <button type="button" class="opt-btn btn-kor-disc" onclick="setKorDiscount(300, this)">300 $</button>
                     </div>
                 </div>
             </div>
 
-            <!-- ПРАВАЯ СТОРОНА: ВЫВОД КОРЕЯ -->
-            <div class="panel-outputs-container" style="flex: 0 0 70%; width: 70%;">
-                <div class="header-stripe">
-                    <div class="header-stripe-left">Elvion Auto</div>
-                    <div class="header-stripe-center">Прорахунок вартості авто</div>
-                    <div class="header-stripe-right">
-                        <div class="mgr-phone" id="out_kor_mgr_phone">+380XXXXXXXXX</div>
-                        <div id="out_kor_mgr_name">Ваш персональний менеджер ...</div>
-                    </div>
+            <!-- ПРАВАЯ ЗОНА ВЫВОДА (ИНФОГРАФИКА КОРЕЯ) -->
+            <div class="output-wrapper">
+                <div class="download-bar">
+                    <button type="button" class="btn-download-jpeg" id="btn_dl_kor" onclick="exportCardJPEG('kor_infographic_card', 'btn_dl_kor', 'Korea')">
+                        📥 Завантажити прорахунок (JPEG)
+                    </button>
                 </div>
 
-                <div class="outputs-two-columns">
-                    <div class="output-col-left">
-                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Перший платіж:</span> <span id="out_kor_p1">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Вартість авто у доларах:</span> <span id="out_kor_car_val">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Комісія продавця:</span> <span id="out_kor_comm">300 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Підготовка експортних документів:</span> <span id="out_kor_docs">250 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Доставка по Кореї:</span> <span id="out_kor_ship">200 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_kor_ocean">Корея - Гданськ:</span> <span id="out_kor_gdansk">2400 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label" id="lbl_kor_ukraine">Гданськ - Рівне:</span> <span id="out_kor_rivne">950 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Брокер/Експедитор:</span> <span id="out_kor_broker">700 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Страхування:</span> <span id="out_kor_ins">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Комісія за SWIFT переказ:</span> <span id="out_kor_swift">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Огляд авто:</span> <span id="out_kor_inspect">200 $</span></div></div>
-
-                        <div class="route-arrows-box" id="kor_route_text">
-                            Корея ➔ Порт ➔ Океан ➔ Гданськ ➔ Україна
-                        </div>
-
-                        <!-- QR-коды -->
-                        <div class="qr-codes-container">
-                            <div class="qr-card">
-                                <img src="viber.png" alt="Viber QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Viber'">
-                                <span class="qr-card-label">Viber</span>
+                <div class="infographic-card" id="kor_infographic_card">
+                    <!-- 1. ШАПКА -->
+                    <div class="ig-header">
+                        <div class="ig-brand-wrap">
+                            <div class="ig-logo">
+                                <div class="ig-logo-main"><span>EL</span>VION</div>
+                                <div class="ig-logo-sub">AUTO</div>
                             </div>
-                            <div class="qr-card">
-                                <img src="telegram.png" alt="Telegram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Telegram'">
-                                <span class="qr-card-label">Telegram</span>
-                            </div>
-                            <div class="qr-card">
-                                <img src="instagram.png" alt="Instagram QR" onerror="this.src='https://placehold.co/90x90/222/fff?text=Instagram'">
-                                <span class="qr-card-label">Instagram</span>
+                            <div class="ig-header-tagline">
+                                АВТО З США ТА КОРЕЇ<br>ПІД КЛЮЧ
                             </div>
                         </div>
 
-                        <!-- Текст о доставке -->
-                        <div class="shipping-disclaimer">
-                            Доставка по Україні оплачується окремо. Вартість залежить від міста доставки та буде розраховано в день прибуття автомобіля на митну територію України згідно з тарифом перевізника
+                        <div class="ig-manager-block">
+                            <div class="ig-phone-pill">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#178a85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span id="out_kor_mgr_phone">+380XXXXXXXXX</span>
+                            </div>
+                            <div class="ig-manager-name" id="out_kor_mgr_name">Ваш менеджер ...</div>
                         </div>
                     </div>
 
-                    <div class="output-col-right">
-                        <div class="res-item green-highlight-box"><div class="res-row-data"><span class="res-label">Другий платіж:</span> <span id="out_kor_p2">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Митні платежі:</span> <span id="out_kor_customs">0 $</span></div></div>
-                        <div class="res-item"><div class="res-row-data"><span class="res-label">Послуги компанії:</span> <span id="out_kor_services">500 $</span></div></div>
+                    <!-- 2. КАРТОЧКА АВТО + ФОТО -->
+                    <div class="ig-hero-row">
+                        <div class="ig-car-info-card">
+                            <div>
+                                <div class="ig-car-year" id="res_kor_year_lbl">2020 РІК</div>
+                                <div class="ig-car-title" id="res_kor_title">ELVION AUTO</div>
+                            </div>
 
-                        <div class="total-row" style="margin-top: 10px; margin-bottom: 10px;"><span class="total-label">Вартість авто з розмитненням:</span><span class="total-amount" id="total_kor">$ 0</span></div>
+                            <div class="ig-specs-grid">
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M12 17v3M8 20h8"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Двигун</span>
+                                        <span class="ig-spec-val" id="out_kor_spec_engine">2.0 л</span>
+                                    </div>
+                                </div>
 
-                        <div class="car-card-header">
-                            <div class="car-card-title" id="res_kor_title">ELVION AUTO</div>
-                            <div class="car-card-vin" id="res_kor_vin_title">VIN: XXXXXXXXXXXXXXXXX</div>
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M3 10h12M15 11h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0V9l-3-3"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Тип палива</span>
+                                        <span class="ig-spec-val" id="out_kor_spec_fuel">Бензин</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="4" height="6" rx="1"/><rect x="16" y="3" width="4" height="6" rx="1"/><rect x="4" y="15" width="4" height="6" rx="1"/><rect x="16" y="15" width="4" height="6" rx="1"/><path d="M8 6h8M8 18h8M12 6v12"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Привід</span>
+                                        <span class="ig-spec-val" id="out_kor_spec_drivetrain">Повний (AWD)</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4M7 15h10"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Пробіг</span>
+                                        <span class="ig-spec-val" id="out_kor_spec_mileage">80 000 км</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 2.4 3.4-.4.4 3.4L20.6 10l-2.4 2.4.4 3.4-3.4.4L12 18.6l-2.4-2.4-3.4.4-.4-3.4L3.4 10l2.4-2.4-.4-3.4 3.4.4L12 2z"/><path d="M9 10l2 2 4-4"/></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">Комплектація</span>
+                                        <span class="ig-spec-val" id="out_kor_spec_trim">Базова</span>
+                                    </div>
+                                </div>
+
+                                <div class="ig-spec-item">
+                                    <svg class="ig-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><text x="5" y="15" font-size="7" font-weight="bold" fill="currentColor" stroke="none">VIN</text></svg>
+                                    <div class="ig-spec-text">
+                                        <span class="ig-spec-lbl">VIN</span>
+                                        <span class="ig-spec-val ig-spec-vin" id="res_kor_vin_title">XXXXXXXXXXXXXXXXX</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Блок с фото для Кореи (Ctrl+V) -->
-                        <div class="photo-preview-box" id="kor_photo_container" tabindex="0" title="Клацніть сюди та натисніть Ctrl+V щоб вставити фото з буфера">
-                            <div id="kor_photo_placeholder" style="color: #888; font-size: 12px; padding: 10px;">
-                                📷 Натисніть сюди та вставте фото з буфера (Ctrl+V)
+                        <!-- Фото авто -->
+                        <div class="ig-photo-box ig-photo-corners" id="kor_photo_container" tabindex="0" title="Клацніть сюди та натисніть Ctrl+V щоб вставити фото">
+                            <div class="ig-photo-placeholder" id="kor_photo_placeholder">
+                                ТУТ БУДЕ ФОТО АВТО
+                                <small>Натисніть сюди та вставте фото (Ctrl+V)</small>
                             </div>
                             <img id="kor_photo_img" src="" alt="Фото авто" style="display: none;">
                         </div>
+                    </div>
 
-                        <!-- Технические характеристики Корея -->
-                        <div class="tech-specs-box">
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Двигун</span>
-                                <span class="tech-spec-value" id="out_kor_spec_engine">2.0 л</span>
+                    <!-- 3. ПОЛОСА МАРШРУТА -->
+                    <div class="ig-route-banner">
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/><path d="M18 10a8 8 0 0 1 8 8 4 4 0 0 1-8 0 4 4 0 0 0-8 0 8 8 0 0 1 8-8z" fill="#cd2e3a"/><path d="M18 26a8 8 0 0 1-8-8 4 4 0 0 1 8 0 4 4 0 0 0 8 0 8 8 0 0 1-8 8z" fill="#0047a0"/></svg>
                             </div>
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Привід</span>
-                                <span class="tech-spec-value" id="out_kor_spec_drivetrain">Повний привід</span>
+                            <div class="ig-route-title">Південна Корея</div>
+                            <div class="ig-route-sub">Викуп та огляд авто</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                             </div>
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Пробіг</span>
-                                <span class="tech-spec-value" id="out_kor_spec_mileage">80 000 км</span>
+                            <div class="ig-route-title">Порт відправлення</div>
+                            <div class="ig-route-sub">10–15 днів</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/></svg>
                             </div>
-                            <div class="tech-spec-item">
-                                <span class="tech-spec-label">Тип пального</span>
-                                <span class="tech-spec-value" id="out_kor_spec_fuel">Бензин</span>
+                            <div class="ig-route-title">Доставка океаном</div>
+                            <div class="ig-route-sub">35–45 днів</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+                            </div>
+                            <div class="ig-route-title" id="kor_route_port_name">Гданськ</div>
+                            <div class="ig-route-sub">Розмитнення</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                            </div>
+                            <div class="ig-route-title">Доставка в Україну</div>
+                            <div class="ig-route-sub">7–10 днів</div>
+                        </div>
+
+                        <div class="ig-route-arrow">→</div>
+
+                        <div class="ig-route-step">
+                            <div class="ig-route-icon">
+                                <svg width="28" height="28" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#ffd500" stroke="#fff" stroke-width="1.5"/><path d="M2 18A16 16 0 0 1 34 18Z" fill="#005bbb"/></svg>
+                            </div>
+                            <div class="ig-route-title">Україна</div>
+                            <div class="ig-route-sub">Ваше авто</div>
+                        </div>
+                    </div>
+
+                    <!-- 4. ЦЕНТРАЛЬНЫЕ ТАБЛИЦЫ (01 + 02 + ИТОГО) -->
+                    <div class="ig-calc-grid">
+                        <!-- ЛЕВАЯ ТАБЛИЦА 01 -->
+                        <div class="ig-table-card">
+                            <div class="ig-table-head">
+                                <div class="ig-head-left">
+                                    <span class="ig-badge-num">01</span>
+                                    <span class="ig-head-title">ВАРТІСТЬ АВТО В КОРЕЇ</span>
+                                </div>
+                                <span class="ig-head-sum" id="out_kor_p1_top">0 $</span>
+                            </div>
+
+                            <div class="ig-rows-list">
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">1</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Вартість авто у доларах</span>
+                                            <span class="ig-row-sub">Ціна викупу в Кореї</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_car_val">0 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">2</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Комісія продавця та документи</span>
+                                            <span class="ig-row-sub">Комісія (300$) + експортні док. (250$)</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_comm_docs">550 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">3</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Доставка по Кореї + огляд</span>
+                                            <span class="ig-row-sub">Логістика в порт та відеоогляд</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_ship_inspect">400 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">4</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main" id="lbl_kor_ocean">Корея – Гданськ (доставка)</span>
+                                            <span class="ig-row-sub">Морське перевезення</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_gdansk">2400 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">5</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main" id="lbl_kor_ukraine">Гданськ – Рівне (доставка)</span>
+                                            <span class="ig-row-sub">Автовоз по Україні</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_rivne">950 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">6</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polygon points="12 11 13.2 13.5 16 13.8 14 15.7 14.5 18.5 12 17.1 9.5 18.5 10 15.7 8 13.8 10.8 13.5 12 11"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Брокер / Експедитор</span>
+                                            <span class="ig-row-sub">Супровід і оформлення</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_broker">700 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">7</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Страхування</span>
+                                            <span class="ig-row-sub">На весь період доставки</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_ins">0 $</span>
+                                </div>
+
+                                <div class="ig-row">
+                                    <div class="ig-row-left">
+                                        <span class="ig-row-num">8</span>
+                                        <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+                                        <div class="ig-row-titles">
+                                            <span class="ig-row-main">Комісія за SWIFT переказ</span>
+                                            <span class="ig-row-sub">Банківські витрати</span>
+                                        </div>
+                                    </div>
+                                    <span class="ig-row-val" id="out_kor_swift">0 $</span>
+                                </div>
+                            </div>
+
+                            <div class="ig-table-footer">
+                                <span class="ig-footer-lbl">РАЗОМ</span>
+                                <span class="ig-footer-val" id="out_kor_p1">0 $</span>
                             </div>
                         </div>
+
+                        <!-- ПРАВАЯ КОЛОНКА: ТАБЛИЦА 02 + ИТОГО -->
+                        <div class="ig-right-stack">
+                            <div class="ig-table-card">
+                                <div class="ig-table-head">
+                                    <div class="ig-head-left">
+                                        <span class="ig-badge-num">02</span>
+                                        <span class="ig-head-title">МИТНІ ПЛАТЕЖІ ТА ПОСЛУГИ</span>
+                                    </div>
+                                    <span class="ig-head-sum" id="out_kor_p2">0 $</span>
+                                </div>
+
+                                <div class="ig-rows-list">
+                                    <div class="ig-row">
+                                        <div class="ig-row-left">
+                                            <span class="ig-row-num">1</span>
+                                            <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                                            <div class="ig-row-titles">
+                                                <span class="ig-row-main">Розмитнення (мито, акциз, ПДВ)</span>
+                                                <span class="ig-row-sub">Обов'язкові державні платежі</span>
+                                            </div>
+                                        </div>
+                                        <span class="ig-row-val" id="out_kor_customs">0 $</span>
+                                    </div>
+
+                                    <div class="ig-row">
+                                        <div class="ig-row-left">
+                                            <span class="ig-row-num">2</span>
+                                            <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                                            <div class="ig-row-titles">
+                                                <span class="ig-row-main">Послуги компанії</span>
+                                                <span class="ig-row-sub">Підбір, супровід, логістика, оформлення</span>
+                                            </div>
+                                        </div>
+                                        <span class="ig-row-val" id="out_kor_services">500 $</span>
+                                    </div>
+
+                                    <div class="ig-row">
+                                        <div class="ig-row-left">
+                                            <span class="ig-row-num">3</span>
+                                            <svg class="ig-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                            <div class="ig-row-titles">
+                                                <span class="ig-row-main">Сертифікація та інші витрати</span>
+                                                <span class="ig-row-sub">За потреби</span>
+                                            </div>
+                                        </div>
+                                        <span class="ig-row-val">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ИТОГОВЫЙ БАННЕР -->
+                            <div class="ig-total-banner">
+                                <div>
+                                    <div class="ig-total-caption">ЗАГАЛЬНА ВАРТІСТЬ АВТО<br>З ДОСТАВКОЮ ТА РОЗМИТНЕННЯМ</div>
+                                    <div class="ig-total-price" id="total_kor">0 $</div>
+                                </div>
+
+                                <div class="ig-total-badges">
+                                    <div class="ig-t-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                                        <span>Без прихованих платежів</span>
+                                    </div>
+                                    <div class="ig-t-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+                                        <span>Повний супровід</span>
+                                    </div>
+                                    <div class="ig-t-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>Прозорий розрахунок</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. НИЖНИЙ БЛОК: УСЛУГИ + ОПЛАТА + QR -->
+                    <div class="ig-bottom-grid">
+                        <div class="ig-info-box">
+                            <div class="ig-box-title">ЩО ВХОДИТЬ У НАШУ РОБОТУ?</div>
+                            <ul class="ig-check-list">
+                                <li><span class="ig-check-dot">✓</span> Підбір авто під ваш запит</li>
+                                <li><span class="ig-check-dot">✓</span> Перевірка історії та стану</li>
+                                <li><span class="ig-check-dot">✓</span> Участь у торгах</li>
+                                <li><span class="ig-check-dot">✓</span> Повний супровід на всіх етапах</li>
+                                <li><span class="ig-check-dot">✓</span> Доставка та розмитнення</li>
+                                <li><span class="ig-check-dot">✓</span> Оформлення документів</li>
+                                <li><span class="ig-check-dot">✓</span> Консультація та підтримка 24/7</li>
+                            </ul>
+                        </div>
+
+                        <div class="ig-info-box">
+                            <div class="ig-box-title">ВАРІАНТИ ОПЛАТИ</div>
+                            <ul class="ig-check-list">
+                                <li><span class="ig-pay-badge">₴</span> Готівкою в офісі у Львові</li>
+                                <li><span class="ig-pay-badge">💳</span> Карткою</li>
+                                <li><span class="ig-pay-badge">₿</span> Криптовалютою (USDT)</li>
+                                <li><span class="ig-pay-badge">🏛</span> На офіційний ФОП рахунок</li>
+                                <li><span class="ig-pay-badge">🌐</span> Міжнародний переказ</li>
+                                <li><span class="ig-pay-badge">📄</span> Офіційний інвойс рахунок</li>
+                            </ul>
+                        </div>
+
+                        <div class="ig-info-box">
+                            <div class="ig-box-title">ЗВ'ЯЗАТИСЬ З НАМИ</div>
+                            <div class="ig-qr-row">
+                                <div class="ig-qr-item">
+                                    <div class="ig-qr-frame">
+                                        <img src="viber.png" alt="Viber" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Viber'">
+                                    </div>
+                                    <span class="ig-qr-name">Viber</span>
+                                    <span class="ig-qr-sub">Написати</span>
+                                </div>
+                                <div class="ig-qr-item">
+                                    <div class="ig-qr-frame">
+                                        <img src="telegram.png" alt="Telegram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Telegram'">
+                                    </div>
+                                    <span class="ig-qr-name">Telegram</span>
+                                    <span class="ig-qr-sub">Написати</span>
+                                </div>
+                                <div class="ig-qr-item">
+                                    <div class="ig-qr-frame">
+                                        <img src="instagram.png" alt="Instagram" onerror="this.src='https://placehold.co/90x90/f5f7f6/141c1f?text=Instagram'">
+                                    </div>
+                                    <span class="ig-qr-name">Instagram</span>
+                                    <span class="ig-qr-sub">Переглянути</span>
+                                </div>
+                            </div>
+                            <div class="ig-disclaimer-note">
+                                * Доставка по Україні оплачується окремо згідно з тарифом перевізника в день прибуття авто на митну територію України.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. ПОДВАЛ -->
+                    <div class="ig-footer">
+                        <div class="ig-logo ig-footer-logo">
+                            <div class="ig-logo-main"><span>EL</span>VION</div>
+                            <div class="ig-logo-sub">AUTO</div>
+                        </div>
+                        <div class="ig-footer-mid">НАДІЙНО. ПРОЗОРО. ПІД КЛЮЧ.</div>
+                        <div class="ig-footer-right">АВТО З США ТА КОРЕЇ<br>ДЛЯ ТИХ, ХТО ЦІНУЄ СВІЙ ЧАС.</div>
                     </div>
                 </div>
             </div>
@@ -897,7 +2011,40 @@
 </div>
 
 <script>
-    // ================= ПОЛНАЯ БАЗА ПРОХОДНЫХ СТАВОК КОРЕИ =================
+    // ================= ФУНКЦИЯ СКАЧИВАНИЯ ИНФОГРАФИКИ В JPEG =================
+    async function exportCardJPEG(cardId, btnId, prefix) {
+        const element = document.getElementById(cardId);
+        const btn = document.getElementById(btnId);
+        const originalText = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Формуємо JPEG...';
+
+        try {
+            const canvas = await html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#e4e7e6',
+                scrollY: -window.scrollY
+            });
+
+            const imageURL = canvas.toDataURL('image/jpeg', 0.93);
+            const link = document.createElement('a');
+            const dateStr = new Date().toISOString().slice(0, 10);
+            link.download = `ELVION-${prefix}-${dateStr}.jpg`;
+            link.href = imageURL;
+            link.click();
+        } catch (err) {
+            console.error('Помилка експорту JPEG:', err);
+            alert('Не вдалося зберегти JPEG. Перевірте, що сторінка відкрита через локальний сервер або GitHub Pages.');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+    }
+
+    // ================= БАЗА ПРОХОДНЫХ СТАВОК КОРЕИ =================
     const koreaPassRates = {
         "Hyundai": {
             "AVANTE": {
@@ -1185,11 +2332,10 @@
         }
     };
 
-    // Переменные состояния США
     let currentDiscountUSA = 0;
-    let usaPortVal = 'Gdansk'; // Gdansk / Constanta
-    let usaDrivetrainVal = 'Повний привід';
-    let usaUnitVal = 'милі';
+    let usaPortVal = 'Gdansk';
+    let usaDrivetrainVal = 'Повний (AWD)';
+    let usaUnitVal = 'mi';
 
     function setDiscountUSA(val, btn) {
         currentDiscountUSA = val;
@@ -1291,8 +2437,7 @@
         else if (bid < 8000) liveBidFee = 145.00;
         else liveBidFee = 160.00;
 
-        const fixedFees = 150; 
-        return priceFee + liveBidFee + fixedFees;
+        return priceFee + liveBidFee + 150;
     }
 
     function getIAAIFee(bid) {
@@ -1351,81 +2496,74 @@
         else if (bid < 8000) liveBidFee = 145.00;
         else liveBidFee = 160.00;
 
-        const fixedFees = 160; 
-        return priceFee + liveBidFee + fixedFees;
+        return priceFee + liveBidFee + 160;
+    }
+
+    function fmtNum(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     }
 
     function calcUSA() {
         const name = document.getElementById('usa_name').value.trim() || "ELVION AUTO";
         const vin = document.getElementById('usa_vin').value.trim();
+        const trim = document.getElementById('usa_trim').value.trim() || "Базова";
+        const year = parseInt(document.getElementById('usa_year').value) || 2021;
         const mgrName = document.getElementById('usa_manager_name').value.trim() || "...";
         const mgrPhone = document.getElementById('usa_manager_phone').value.trim() || "+380XXXXXXXXX";
 
-        // Заголовки
+        document.getElementById('res_usa_year_lbl').innerText = year + " РІК";
         document.getElementById('res_usa_title').innerText = name;
-        document.getElementById('res_usa_vin_title').innerText = vin ? 'VIN: ' + vin : 'VIN: XXXXXXXXXXXXXXXXX';
-        document.getElementById('out_usa_mgr_name').innerText = "Ваш персональний менеджер " + mgrName;
-        document.getElementById('out_usa_mgr_phone').innerText = mgrPhone;
+        document.getElementById('res_usa_vin_title').innerText = vin ? vin : 'XXXXXXXXXXXXXXXXX';
+        document.getElementById('out_usa_spec_trim').innerText = trim;
 
-        // Дублируем менеджера в раздел Корея
-        document.getElementById('out_kor_mgr_name').innerText = "Ваш персональний менеджер " + mgrName;
+        document.getElementById('out_usa_mgr_name').innerText = "Ваш менеджер " + mgrName;
+        document.getElementById('out_usa_mgr_phone').innerText = mgrPhone;
+        document.getElementById('out_kor_mgr_name').innerText = "Ваш менеджер " + mgrName;
         document.getElementById('out_kor_mgr_phone').innerText = mgrPhone;
 
         const bid = parseFloat(document.getElementById('usa_bid').value) || 0;
         const auction = document.getElementById('usa_auction').value;
         const location = document.getElementById('usa_location').value.trim();
         const bodyType = document.getElementById('usa_body_type').value;
-        const fuelType = document.getElementById('usa_fuel_type').value; // gasoline, hybrid, diesel, electric
-        const year = parseInt(document.getElementById('usa_year').value) || 2020;
+        const fuelType = document.getElementById('usa_fuel_type').value;
         const engineVal = parseFloat(document.getElementById('usa_engine_val').value) || 0;
         const extraTitle = document.getElementById('usa_extra_title').value.trim();
         const extraVal = parseFloat(document.getElementById('usa_extra_val').value) || 0;
-
         const mileageVal = parseFloat(document.getElementById('usa_mileage_val').value) || 0;
 
-        if (extraTitle !== "") {
-            document.getElementById('row_out_usa_extra').style.display = 'block';
-            document.getElementById('out_usa_extra_title').innerText = extraTitle + ':';
-            document.getElementById('out_usa_extra_val').innerText = Math.round(extraVal) + ' $';
-        } else { 
-            document.getElementById('row_out_usa_extra').style.display = 'none'; 
-        }
+        document.getElementById('out_usa_extra_title').innerText = extraTitle || "Сертифікація та інші витрати";
+        document.getElementById('out_usa_extra_val').innerText = extraVal > 0 ? (fmtNum(extraVal) + ' $') : '—';
 
         let aucFee = (auction === "Copart") ? getCopartFee(bid) : getIAAIFee(bid);
         let locData = (logisticsUSA[auction] && logisticsUSA[auction][location]) ? logisticsUSA[auction][location] : { land: 350, ocean: 1600 };
-        
+
         let shipUSA = locData.land + (bodyType === 'suv' ? 100 : 0);
         let baseOcean = bodyType === 'sedan' ? locData.ocean - 350 : bodyType === 'crossover' ? locData.ocean - 250 : bodyType === 'suv' ? (locData.ocean - 350) * 2 : locData.ocean - 870;
-
-        // Если выбрана Констанция - океан увеличивается на 200$
         let shipOcean = baseOcean + (usaPortVal === 'Constanta' ? 200 : 0);
 
-        // Названия в выгрузке и текстовая стрелка маршрута
         const portName = usaPortVal === 'Constanta' ? 'Констанція' : 'Гданськ';
+        document.getElementById('usa_route_port_name').innerText = portName;
         if (usaPortVal === 'Constanta') {
-            document.getElementById('lbl_usa_ocean').innerText = "США - Констанція:";
-            document.getElementById('lbl_usa_ukraine').innerText = "Констанція - Одеса:";
+            document.getElementById('lbl_usa_ocean').innerText = "США – Констанція (доставка)";
+            document.getElementById('lbl_usa_ukraine').innerText = "Констанція – Одеса (доставка)";
         } else {
-            document.getElementById('lbl_usa_ocean').innerText = "США - Гданськ:";
-            document.getElementById('lbl_usa_ukraine').innerText = "Гданськ - Рівне:";
+            document.getElementById('lbl_usa_ocean').innerText = "США – Гданськ (доставка)";
+            document.getElementById('lbl_usa_ukraine').innerText = "Гданськ – Рівне (доставка)";
         }
-        document.getElementById('usa_route_text').innerText = `Аукціон США ➔ Порт ➔ Океан ➔ ${portName} ➔ Україна`;
 
         let rivneShip = bodyType === 'moto' ? 650 : 950;
         let broker = 700;
         let ins = (bid + aucFee) * 0.025 + 150;
         let swift = (bid + aucFee + locData.land + locData.ocean + 100) * 0.01 + 175;
 
-        // Расчет растаможки (гибрид считается как бензин)
         let duty = 0, excise = 0, vat = 0, customs = 0;
         if (fuelType === 'electric') {
-            excise = engineVal; 
-            vat = (bid + aucFee + 1950 + excise * 1.15) * 0.2; 
+            excise = engineVal;
+            vat = (bid + aucFee + 1950 + excise * 1.15) * 0.2;
             customs = vat + excise * 1.15 + 30;
         } else {
             duty = (bid + aucFee + 1950) * 0.1;
             let ageCoeff = Math.min(Math.max(2026 - year - 1, 1), 15);
-            // Гибрид и бензин используют одну и ту же базовую ставку (50 / 100)
             let calcFuel = (fuelType === 'hybrid') ? 'gasoline' : fuelType;
             let baseRate = calcFuel === 'gasoline' ? (engineVal <= 3000 ? 50 : 100) : (engineVal <= 3500 ? 75 : 150);
             excise = baseRate * (engineVal / 1000) * ageCoeff;
@@ -1434,35 +2572,34 @@
         }
 
         let services = 500 - currentDiscountUSA;
-        let p1 = bid + aucFee + shipUSA + shipOcean + rivneShip + broker + ins + swift + (extraTitle !== "" ? extraVal : 0);
-        let p2 = customs + services;
+        let p1 = bid + aucFee + shipUSA + shipOcean + rivneShip + broker + ins + swift;
+        let p2 = customs + services + extraVal;
 
-        // Заполнение данных платежей
-        document.getElementById('out_usa_car_val').innerText = Math.round(bid) + ' $';
-        document.getElementById('out_usa_auc').innerText = Math.round(aucFee) + ' $';
-        document.getElementById('out_usa_ship').innerText = Math.round(shipUSA) + ' $';
-        document.getElementById('out_usa_gdansk').innerText = Math.round(shipOcean) + ' $';
-        document.getElementById('out_usa_rivne').innerText = Math.round(rivneShip) + ' $';
-        document.getElementById('out_usa_broker').innerText = Math.round(broker) + ' $';
-        document.getElementById('out_usa_ins').innerText = Math.round(ins) + ' $';
-        document.getElementById('out_usa_swift').innerText = Math.round(swift) + ' $';
-        document.getElementById('out_usa_p1').innerText = Math.round(p1).toLocaleString() + ' $';
-        document.getElementById('out_usa_customs').innerText = Math.round(customs).toLocaleString() + ' $';
-        document.getElementById('out_usa_services').innerText = Math.round(services) + ' $';
-        document.getElementById('out_usa_p2').innerText = Math.round(p2).toLocaleString() + ' $';
-        document.getElementById('total_usa').innerText = '$ ' + Math.round(p1 + p2).toLocaleString();
+        document.getElementById('out_usa_car_val').innerText = fmtNum(bid) + ' $';
+        document.getElementById('out_usa_auc').innerText = fmtNum(aucFee) + ' $';
+        document.getElementById('out_usa_ship').innerText = fmtNum(shipUSA) + ' $';
+        document.getElementById('out_usa_gdansk').innerText = fmtNum(shipOcean) + ' $';
+        document.getElementById('out_usa_rivne').innerText = fmtNum(rivneShip) + ' $';
+        document.getElementById('out_usa_broker').innerText = fmtNum(broker) + ' $';
+        document.getElementById('out_usa_ins').innerText = fmtNum(ins) + ' $';
+        document.getElementById('out_usa_swift').innerText = fmtNum(swift) + ' $';
 
-        // Заполнение ТТХ
+        document.getElementById('out_usa_p1').innerText = fmtNum(p1) + ' $';
+        document.getElementById('out_usa_p1_top').innerText = fmtNum(p1) + ' $';
+        document.getElementById('out_usa_customs').innerText = fmtNum(customs) + ' $';
+        document.getElementById('out_usa_services').innerText = fmtNum(services) + ' $';
+        document.getElementById('out_usa_p2').innerText = fmtNum(p2) + ' $';
+        document.getElementById('total_usa').innerText = fmtNum(p1 + p2) + ' $';
+
         let fuelText = "Бензин";
         if (fuelType === 'hybrid') fuelText = "Гібрид";
         else if (fuelType === 'diesel') fuelText = "Дизель";
         else if (fuelType === 'electric') fuelText = "Електро";
 
         let engineDisplay = (fuelType === 'electric') ? (engineVal + " кВт⋅год") : ((engineVal / 1000).toFixed(1) + " л");
-
         document.getElementById('out_usa_spec_engine').innerText = engineDisplay;
         document.getElementById('out_usa_spec_drivetrain').innerText = usaDrivetrainVal;
-        document.getElementById('out_usa_spec_mileage').innerText = mileageVal.toLocaleString() + " " + usaUnitVal;
+        document.getElementById('out_usa_spec_mileage').innerText = mileageVal.toLocaleString('en-US') + " " + usaUnitVal;
         document.getElementById('out_usa_spec_fuel').innerText = fuelText;
     }
 
@@ -1477,7 +2614,6 @@
         reader.readAsDataURL(file);
     }
 
-    // Инициализация событий для вставки фото из буфера (Ctrl+V) без открытия файлового диалога
     document.addEventListener('DOMContentLoaded', function() {
         const containerUSA = document.getElementById('usa_photo_container');
         if (containerUSA) {
@@ -1487,8 +2623,7 @@
                 for (let index in items) {
                     const item = items[index];
                     if (item.kind === 'file' && item.type.indexOf('image') !== -1) {
-                        const blob = item.getAsFile();
-                        readAndDisplayImage(blob, 'usa_photo_img', 'usa_photo_placeholder');
+                        readAndDisplayImage(item.getAsFile(), 'usa_photo_img', 'usa_photo_placeholder');
                         e.preventDefault();
                         break;
                     }
@@ -1504,8 +2639,7 @@
                 for (let index in items) {
                     const item = items[index];
                     if (item.kind === 'file' && item.type.indexOf('image') !== -1) {
-                        const blob = item.getAsFile();
-                        readAndDisplayImage(blob, 'kor_photo_img', 'kor_photo_placeholder');
+                        readAndDisplayImage(item.getAsFile(), 'kor_photo_img', 'kor_photo_placeholder');
                         e.preventDefault();
                         break;
                     }
@@ -1519,7 +2653,7 @@
     let korInspectVal = 200;
     let korDiscVal = 0;
     let korPortVal = 'Gdansk';
-    let korDrivetrainVal = 'Повний привід';
+    let korDrivetrainVal = 'Повний (AWD)';
 
     function setKorPort(port, btn) {
         korPortVal = port;
@@ -1527,14 +2661,12 @@
         btn.classList.add('active');
         calcKorea();
     }
-
     function setKorDrivetrain(dt, btn) {
         korDrivetrainVal = dt;
         document.querySelectorAll('.btn-kor-drivetrain').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         calcKorea();
     }
-
     function setKorShip(val, btn) {
         korShipVal = val;
         document.querySelectorAll('.btn-kor-ship').forEach(b => b.classList.remove('active'));
@@ -1592,11 +2724,12 @@
     function calcKorea() {
         const year = parseInt(document.getElementById('kor_year').value) || 2020;
         const vin = document.getElementById('kor_vin').value.trim();
-        const fuel = document.getElementById('kor_fuel').value; // gasoline, hybrid, lpg, diesel
+        const trim = document.getElementById('kor_trim').value.trim() || "Базова";
+        const fuel = document.getElementById('kor_fuel').value;
         const body = document.getElementById('kor_body').value;
         const engine = parseFloat(document.getElementById('kor_engine').value) || 0;
         const mileage = parseFloat(document.getElementById('kor_mileage').value) || 0;
-        
+
         const brand = document.getElementById('kor_brand').value;
         const model = document.getElementById('kor_model').value;
         const manualName = document.getElementById('kor_manual_name').value.trim();
@@ -1605,13 +2738,13 @@
         const rate = parseFloat(document.getElementById('kor_rate').value) || 1350;
 
         let carDisplayName = "ELVION AUTO";
-        if (manualName !== "") {
-            carDisplayName = manualName;
-        } else if (brand && model) {
-            carDisplayName = brand + " " + model;
-        }
+        if (manualName !== "") carDisplayName = manualName;
+        else if (brand && model) carDisplayName = brand + " " + model;
+
+        document.getElementById('res_kor_year_lbl').innerText = year + " РІК";
         document.getElementById('res_kor_title').innerText = carDisplayName;
-        document.getElementById('res_kor_vin_title').innerText = vin ? 'VIN: ' + vin : 'VIN: XXXXXXXXXXXXXXXXX';
+        document.getElementById('res_kor_vin_title').innerText = vin ? vin : 'XXXXXXXXXXXXXXXXX';
+        document.getElementById('out_kor_spec_trim').innerText = trim;
 
         const carUSD = rate > 0 ? (wonVal / rate) : 0;
         const sellerComm = 300;
@@ -1622,19 +2755,17 @@
         if (body === 'crossover') baseShipGdansk = 2750;
         else if (body === 'minivan') baseShipGdansk = 3800;
 
-        // Если выбрана Констанция - океан/доставка увеличивается на 200$
         let shipGdansk = baseShipGdansk + (korPortVal === 'Constanta' ? 200 : 0);
 
-        // Названия в выгрузке и текстовая стрелка маршрута
         const portName = korPortVal === 'Constanta' ? 'Констанція' : 'Гданськ';
+        document.getElementById('kor_route_port_name').innerText = portName;
         if (korPortVal === 'Constanta') {
-            document.getElementById('lbl_kor_ocean').innerText = "Корея - Констанція:";
-            document.getElementById('lbl_kor_ukraine').innerText = "Констанція - Одеса:";
+            document.getElementById('lbl_kor_ocean').innerText = "Корея – Констанція (доставка)";
+            document.getElementById('lbl_kor_ukraine').innerText = "Констанція – Одеса (доставка)";
         } else {
-            document.getElementById('lbl_kor_ocean').innerText = "Корея - Гданськ:";
-            document.getElementById('lbl_kor_ukraine').innerText = "Гданськ - Рівне:";
+            document.getElementById('lbl_kor_ocean').innerText = "Корея – Гданськ (доставка)";
+            document.getElementById('lbl_kor_ukraine').innerText = "Гданськ – Рівне (доставка)";
         }
-        document.getElementById('kor_route_text').innerText = `Корея ➔ Порт ➔ Океан ➔ ${portName} ➔ Україна`;
 
         const shipRivne = 950;
         const broker = 700;
@@ -1650,7 +2781,6 @@
         let isRateMissing = false;
         let baseCustomsPrice = 0;
 
-        // Гибрид и газ рассчитываются по ставкам бензина
         let calcFuelKey = (fuel === 'hybrid' || fuel === 'lpg') ? 'gasoline' : fuel;
 
         if (manualName !== "") {
@@ -1666,47 +2796,41 @@
         }
 
         if (isRateMissing) {
-            customsDisplay = "не має ставки для митниці";
+            customsDisplay = "немає ставки";
         } else {
             let duty = baseCustomsPrice * 0.1;
-            let ageCoeff = 2026 - year - 1;
-            if (ageCoeff < 1) ageCoeff = 1;
-            if (ageCoeff > 15) ageCoeff = 15;
-
+            let ageCoeff = Math.min(Math.max(2026 - year - 1, 1), 15);
             let baseRate = (calcFuelKey === 'gasoline') ? (engine <= 3000 ? 50 : 100) : (engine <= 3500 ? 75 : 150);
             let excise = baseRate * (engine / 1000) * ageCoeff;
-            
             let vat = (baseCustomsPrice + duty + (excise * 1.15)) * 0.2;
             customsVal = vat + duty + (excise * 1.15) + 30;
-            customsDisplay = Math.round(customsVal).toLocaleString() + ' $';
+            customsDisplay = fmtNum(customsVal) + ' $';
         }
 
         const services = 500 - korDiscVal;
         const p2 = (isRateMissing ? 0 : customsVal) + services;
 
-        document.getElementById('out_kor_car_val').innerText = Math.round(carUSD).toLocaleString() + ' $';
-        document.getElementById('out_kor_comm').innerText = sellerComm + ' $';
-        document.getElementById('out_kor_docs').innerText = docsFee + ' $';
-        document.getElementById('out_kor_ship').innerText = shipKorea + ' $';
-        document.getElementById('out_kor_gdansk').innerText = shipGdansk + ' $';
-        document.getElementById('out_kor_rivne').innerText = shipRivne + ' $';
-        document.getElementById('out_kor_broker').innerText = broker + ' $';
-        document.getElementById('out_kor_ins').innerText = Math.round(insurance) + ' $';
-        document.getElementById('out_kor_swift').innerText = Math.round(swift) + ' $';
-        document.getElementById('out_kor_inspect').innerText = inspect + ' $';
-        document.getElementById('out_kor_p1').innerText = Math.round(p1).toLocaleString() + ' $';
+        document.getElementById('out_kor_car_val').innerText = fmtNum(carUSD) + ' $';
+        document.getElementById('out_kor_comm_docs').innerText = fmtNum(sellerComm + docsFee) + ' $';
+        document.getElementById('out_kor_ship_inspect').innerText = fmtNum(shipKorea + inspect) + ' $';
+        document.getElementById('out_kor_gdansk').innerText = fmtNum(shipGdansk) + ' $';
+        document.getElementById('out_kor_rivne').innerText = fmtNum(shipRivne) + ' $';
+        document.getElementById('out_kor_broker').innerText = fmtNum(broker) + ' $';
+        document.getElementById('out_kor_ins').innerText = fmtNum(insurance) + ' $';
+        document.getElementById('out_kor_swift').innerText = fmtNum(swift) + ' $';
 
+        document.getElementById('out_kor_p1').innerText = fmtNum(p1) + ' $';
+        document.getElementById('out_kor_p1_top').innerText = fmtNum(p1) + ' $';
         document.getElementById('out_kor_customs').innerText = customsDisplay;
-        document.getElementById('out_kor_services').innerText = services + ' $';
-        document.getElementById('out_kor_p2').innerText = Math.round(p2).toLocaleString() + ' $';
+        document.getElementById('out_kor_services').innerText = fmtNum(services) + ' $';
+        document.getElementById('out_kor_p2').innerText = fmtNum(p2) + ' $';
 
         if (isRateMissing) {
-            document.getElementById('total_kor').innerText = 'Потребує розрахунку';
+            document.getElementById('total_kor').innerText = 'Під розрахунок';
         } else {
-            document.getElementById('total_kor').innerText = '$ ' + Math.round(p1 + p2).toLocaleString();
+            document.getElementById('total_kor').innerText = fmtNum(p1 + p2) + ' $';
         }
 
-        // Заполнение ТТХ Корея
         let fuelText = "Бензин";
         if (fuel === 'hybrid') fuelText = "Гібрид";
         else if (fuel === 'lpg') fuelText = "Газ";
@@ -1714,7 +2838,7 @@
 
         document.getElementById('out_kor_spec_engine').innerText = (engine / 1000).toFixed(1) + " л";
         document.getElementById('out_kor_spec_drivetrain').innerText = korDrivetrainVal;
-        document.getElementById('out_kor_spec_mileage').innerText = mileage.toLocaleString() + " км";
+        document.getElementById('out_kor_spec_mileage').innerText = fmtNum(mileage) + " км";
         document.getElementById('out_kor_spec_fuel').innerText = fuelText;
     }
 
