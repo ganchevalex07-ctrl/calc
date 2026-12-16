@@ -2655,8 +2655,8 @@
         let aucFee = (auction === "Copart") ? getCopartFee(bid) : getIAAIFee(bid);
         let locData = (logisticsUSA[auction] && logisticsUSA[auction][location]) ? logisticsUSA[auction][location] : { land: 350, ocean: 1600 };
 
-        let shipUSA = locData.land + (bodyType === 'suv' ? 100 : 0);
-        let baseOcean = bodyType === 'sedan' ? locData.ocean - 350 : bodyType === 'crossover' ? locData.ocean - 250 : bodyType === 'suv' ? (locData.ocean - 350) * 2 : locData.ocean - 870;
+        let shipUSA = locData.land + (bodyType === 'suv' ? 200 : 0);
+        let baseOcean = bodyType === 'sedan' ? locData.ocean - 350 : bodyType === 'crossover' ? locData.ocean - 250 : bodyType === 'suv' ? (locData.ocean - 350) * 2 + 400 : locData.ocean - 870;
         let shipOcean = baseOcean + (usaPortVal === 'Constanta' ? 200 : 0);
 
         const portName = usaPortVal === 'Constanta' ? 'Констанція' : 'Гданськ';
